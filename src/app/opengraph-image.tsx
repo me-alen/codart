@@ -27,9 +27,21 @@ export default function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#F0EDE6", fontWeight: 600 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            gap: 3,
+            fontSize: 30,
+            color: "#F0EDE6",
+            fontWeight: 600,
+          }}
+        >
           {site.name}
-          <span style={{ color: "#FF5A1F" }}>.</span>
+          {/* Square dot, matching the wordmark component and /public/brand. */}
+          <div
+            style={{ display: "flex", width: 6, height: 6, backgroundColor: "#FF5A1F", marginBottom: 1 }}
+          />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

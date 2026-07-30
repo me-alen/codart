@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { site } from "@/content/site";
 import { Footer } from "@/components/chrome/Footer";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 /**
  * Shared shell for the legal routes. Read mode, not Persuade — the same world,
@@ -24,8 +24,7 @@ export function LegalPage({
           href="/"
           className="text-[1.0625rem] font-semibold tracking-[-0.03em] transition-colors hover:text-accent-text"
         >
-          {site.name}
-          <span className="text-accent-text">.</span>
+          <Wordmark />
         </Link>
         <Link
           href="/"

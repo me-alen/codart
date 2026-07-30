@@ -60,17 +60,24 @@ email fallback — which is the intended behaviour until the backend is wired.
 4. Move DNS from Hostinger to Vercel. **Do this last**, once you have approved
    the preview URL.
 
+## Brand assets
+
+`public/brand/` holds the wordmark with the type outlined to paths, so it needs
+no font to render: `logo.svg` (word in `currentColor` — the one to reach for),
+plus `logo-white.svg`, `logo-grey.svg` and `logo-dark.svg`. `src/app/icon.svg`
+is the favicon.
+
+Inside the app the wordmark is `src/components/ui/Wordmark.tsx`, which draws the
+same square molten dot in `em` units so every placement matches.
+
 ## Before launch
 
-- [ ] Replace `work.items` in `src/content/site.ts` with real projects, or delete
-      the `<Work />` section from `src/app/page.tsx`. It currently ships as a
-      clearly-labelled placeholder and must not go live claiming work it cannot
-      name.
-- [ ] Add phone, address and social handles in `src/content/site.ts` (the footer
-      and the JSON-LD both read from there).
-- [ ] Add a logo asset if you want one — the wordmark is currently set in type.
+- [ ] Add address and social handles in `src/content/site.ts` (the footer and the
+      JSON-LD both read from there).
 - [ ] Point `NEXT_PUBLIC_CONTACT_ENDPOINT` at the real backend and send a test
       enquiry.
+- [ ] Confirm the Work section's three group labels read the way you want
+      (`Live` / `In production` / `Private`) — they are in `work.groups`.
 
 ## Notes for whoever works on this next
 

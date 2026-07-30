@@ -13,6 +13,10 @@ export const site = {
   domain: "codart.in",
   url: "https://codart.in",
   email: "hello@codart.in",
+  /** E.164 for tel:/JSON-LD, spaced for display, digits-only for wa.me. */
+  phone: "+919755578232",
+  phoneDisplay: "+91 97555 78232",
+  whatsapp: "919755578232",
   tagline: "Engineering the Future.",
   description:
     "Codart is a small senior team that designs, builds and operates custom software — web platforms, mobile apps, AI features and the infrastructure underneath them.",
@@ -195,35 +199,78 @@ export const stack = {
   ],
 } as const;
 
+export type ProjectStatus = "public" | "production" | "private";
+
+export type Project = {
+  name: string;
+  kind: string;
+  body: string;
+  /** Omitted for anything not publicly reachable. */
+  href?: string;
+};
+
 /**
- * PLACEHOLDER — structural only.
- *
- * No real client work has been supplied yet. These entries describe the *kind*
- * of project truthfully and name no client, no metric and no outcome. Replace
- * every entry with real work before launch, or remove the section.
+ * Real work. Every entry here is something that exists — no invented clients,
+ * no metrics that were not measured. Anything without an `href` is deliberately
+ * unlinked because it is not public.
  */
 export const work = {
   title: "Selected work",
-  note: "Case studies in preparation.",
-  placeholder: true,
-  items: [
+  lead: "A mix of client work, products in development, and things built to answer a question.",
+  groups: [
     {
-      kind: "Web platform",
-      title: "Operations platform for a distribution business",
-      body: "Replacing a spreadsheet-driven ordering process with a single system for stock, dispatch and invoicing.",
-      year: "—",
+      status: "public" as ProjectStatus,
+      label: "Live",
+      note: "Public — go and click around.",
+      items: [
+        {
+          name: "Terresta",
+          kind: "Real estate",
+          body: "Property launch sites built to convert enquiries rather than just look good — floor plans, pricing, location and a booking flow in one scroll. The linked build is AMORA by Veegaland Homes in Maradu, Kochi; it is one of several we have made for them.",
+          href: "https://veegalandamorakochi.com/",
+        },
+        {
+          name: "Pour an Ocean",
+          kind: "Game",
+          body: "A falling-sand simulation that runs entirely in the browser. Pour sand, flood it with water, and deep pools start growing kelp, coral and the fish that live between them. Built to see how much simulation a single canvas can carry before it drops a frame.",
+          href: "https://pour-an-ocean.vercel.app/",
+        },
+        {
+          name: "Portfolio",
+          kind: "Personal site",
+          body: "A personal portfolio with several switchable visual treatments over the same content — a working argument that structure and style are separable.",
+          href: "https://alen-francis.vercel.app/",
+        },
+      ],
     },
     {
-      kind: "Mobile",
-      title: "Field-service app for technicians",
-      body: "Offline-capable job management for teams working where connectivity is not guaranteed.",
-      year: "—",
+      status: "production" as ProjectStatus,
+      label: "In production",
+      note: "Our own products.",
+      items: [
+        {
+          name: "GreyNote",
+          kind: "Cross-platform app",
+          body: "A universal notepad with multi-level sync across macOS, Windows, Linux, Android and iOS. The hard part is not the editor — it is conflict resolution when two devices edit the same note offline and both think they are right.",
+        },
+        {
+          name: "Alchemy",
+          kind: "Game",
+          body: "A crafting game built on a levelling architecture: combine elements to discover new ones, with each tier unlocking the reactions above it. The design problem is a discovery tree that stays surprising a hundred combinations in.",
+        },
+      ],
     },
     {
-      kind: "AI",
-      title: "Document retrieval for a professional-services firm",
-      body: "Search and extraction across a decade of internal documents that were previously read by hand.",
-      year: "—",
+      status: "private" as ProjectStatus,
+      label: "Private",
+      note: "Client systems we cannot link to.",
+      items: [
+        {
+          name: "ShiftCare",
+          kind: "Healthcare scheduling",
+          body: "Doctor shift scheduling for clinics and hospitals. Multi-tenant from the ground up, with row-level security so one organisation can never read another's roster, plus hour tracking and reporting.",
+        },
+      ],
     },
   ],
 } as const;

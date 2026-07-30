@@ -75,8 +75,10 @@ Technical constraints for this surface:
 - The contact form posts to a backend the client owns and will wire separately. The site must
   expose one documented submission boundary and must not assume a particular provider.
 
-Explicitly undecided / not yet supplied: phone number, office address, social handles, logo
-asset, team size and names, founding year, pricing.
+Contact: `hello@codart.in`, phone/WhatsApp `+91 97555 78232`.
+
+Explicitly undecided / not yet supplied: office address, social handles, team size and
+names, founding year, pricing.
 
 ## Brand Commitments
 
@@ -91,18 +93,34 @@ asset, team size and names, founding year, pricing.
 
 ## Evidence on Hand
 
-**None yet, and this is a hard constraint.** Codart has supplied no case studies, client
-names, logos, testimonials, metrics, awards, or team bios.
+Real work, confirmed by the user and grouped by what can be shown publicly.
 
-Nothing in these categories may be fabricated. The site must earn credibility through
-specificity about *how the team works* rather than through invented proof. The work section
-ships as a clearly-marked structural placeholder and must be populated with real projects
-before the domain is pointed at this build.
+**Public, linkable**
+- **Terresta** — real estate. Property launch sites; the linked build is AMORA by
+  Veegaland Homes, Maradu, Kochi (`https://veegalandamorakochi.com/`). One of several
+  made for them.
+- **Pour an Ocean** — browser falling-sand game (`https://pour-an-ocean.vercel.app/`).
+- **Portfolio** — personal site with switchable visual treatments
+  (`https://alen-francis.vercel.app/`).
+
+**In production (own products, no public URL)**
+- **GreyNote** — universal notepad with multi-level sync across macOS, Windows, Linux,
+  Android and iOS. *The user wrote "GrayNote"; the app's own UI reads "GreyNote", which
+  is the spelling the site uses. Confirm which is canonical.*
+- **Alchemy** — crafting game with a levelling architecture for discovering elements.
+
+**Private (client system, not linkable)**
+- **ShiftCare** — doctor shift scheduling for clinics and hospitals; multi-tenant with
+  row-level security, hour tracking and reporting.
+
+Still absent and **not to be fabricated**: metrics, outcomes, testimonials, client logos,
+awards, team bios, and any client name beyond those above.
 
 ## Product Principles
 
-1. **Claim only what is true.** With no proof assets on hand, invented clients or metrics are
-   the fastest way to lose this audience. Specificity about method substitutes for proof.
+1. **Claim only what is true.** Real projects are now named, but no metrics or outcomes
+   have been supplied for any of them — inventing those is the fastest way to lose this
+   audience. Specificity about method substitutes for proof.
 2. **Explain the offer in the first viewport.** The tagline is a positioning line, not a
    description; a visitor must learn what Codart actually does without scrolling.
 3. **Operate is the differentiator, so lead with it.** "We keep it running" is the claim

@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 import { MagneticLink } from "@/components/ui/Button";
+import { Wordmark } from "@/components/ui/Wordmark";
 
-function Wordmark({ className = "" }: { className?: string }) {
+function HomeLink({ className = "" }: { className?: string }) {
   return (
     <a
       href="#top"
       aria-label={`${site.name} — back to top`}
       className={`text-[1.0625rem] font-semibold tracking-[-0.03em] transition-colors duration-300 hover:text-accent-text ${className}`}
     >
-      {site.name}
-      <span className="text-accent-text">.</span>
+      <Wordmark />
     </a>
   );
 }
@@ -53,7 +53,7 @@ export function Nav() {
         }`}
       >
         <div className="gutter flex h-16 items-center justify-between sm:h-20">
-          <Wordmark />
+          <HomeLink />
 
           <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
             {nav.links.map((link) => (

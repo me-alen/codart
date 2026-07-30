@@ -137,15 +137,37 @@ export function Contact() {
               </p>
             </div>
 
-            <p className="mt-12 text-sm text-bone-dim">
-              {contact.fallback}{" "}
-              <a
-                href={`mailto:${site.email}`}
-                className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
-              >
-                {site.email}
-              </a>
-            </p>
+            <div className="mt-12 flex flex-col gap-2 text-sm text-bone-dim">
+              <p>
+                {contact.fallback}{" "}
+                <a
+                  href={`mailto:${site.email}`}
+                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  {site.email}
+                </a>
+              </p>
+              <p>
+                Or reach us on{" "}
+                <a
+                  href={`https://wa.me/${site.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>{" "}
+                or call{" "}
+                <a
+                  href={`tel:${site.phone}`}
+                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  {site.phoneDisplay}
+                </a>
+                .
+              </p>
+            </div>
           </div>
 
           {/* Form */}

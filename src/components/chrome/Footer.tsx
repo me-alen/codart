@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footer, site } from "@/content/site";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,6 +16,26 @@ export function Footer() {
           >
             {site.email}
           </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <a
+              href={`tel:${site.phone}`}
+              className="text-bone-dim transition-colors hover:text-bone"
+            >
+              {site.phoneDisplay}
+            </a>
+            <span aria-hidden="true" className="text-bone-faint">
+              ·
+            </span>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-bone-dim transition-colors hover:text-bone"
+            >
+              WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Footer" className="flex gap-10 sm:gap-14">
@@ -54,8 +75,7 @@ export function Footer() {
           aria-hidden="true"
           className="text-[19vw] leading-[0.78] font-semibold tracking-[-0.05em] text-ink-700 select-none"
         >
-          {site.name}
-          <span className="text-accent">.</span>
+          <Wordmark />
         </p>
         <div className="mt-8 flex flex-col gap-3 border-t border-ink-600 pt-6 sm:flex-row sm:justify-between">
           <p className="kicker">{site.tagline}</p>

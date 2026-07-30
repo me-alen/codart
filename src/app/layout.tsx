@@ -69,12 +69,15 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   email: site.email,
+  telephone: site.phone,
+  logo: `${site.url}/brand/logo-white.svg`,
   slogan: site.tagline,
   description: site.description,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     email: site.email,
+    telephone: site.phone,
     availableLanguage: ["English"],
   },
 };
