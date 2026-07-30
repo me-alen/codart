@@ -1,0 +1,151 @@
+# Design
+
+Recorded from the shipped build, not from intentions. Where this document and
+the code disagree, the code is right and this file is stale.
+
+## Direction contract
+
+The contract is carried in the emitted markup as an HTML comment at the top of
+`src/app/page.tsx`, so it survives the production build. In short:
+
+**A software company's site should be evidence, not a brochure.** It refuses the
+agency template — stock hero, three feature cards, logo wall, testimonials — and
+substitutes a surface that is itself demonstrably well built. Codart has no case
+studies yet, so craft carries the proof that content cannot.
+
+Mode: **Persuade**. Visitor success is a qualified enquiry.
+
+## Tokens
+
+All tokens live in one `@theme` block in `src/app/globals.css`. There is no
+second source of colour anywhere in the project.
+
+### Colour
+
+Warm bone on five layered near-blacks, one hot accent, one signal green. The
+structure comes from the pinned reference (rig.ai); the hue is Codart's own.
+
+| Token | Value | Role | Contrast on `--ink-900` |
+|---|---|---|---|
+| `--bone` | `#F0EDE6` | Headlines, primary text. Warm, never pure white. | 17.1:1 |
+| `--bone-dim` | `#A8A49B` | Body copy, secondary text. | 8.0:1 |
+| `--bone-faint` | `#807D77` | Mono labels, placeholders. **This is the floor** — it carries small text and may not be dimmed further. | 4.8:1 |
+| `--ink-950` | `#050505` | Page floor. |  |
+| `--ink-900` | `#0A0A0A` | Default surface (contact section). |  |
+| `--ink-800` | `#0F0F0F` | Raised panels. |  |
+| `--ink-700` | `#161616` | Footer wordmark, hover fills. |  |
+| `--ink-600` | `#232323` | Every hairline and border. |  |
+| `--ink-500` | `#333230` | Input underlines, inactive rules. |  |
+| `--accent` | `#FF5A1F` | Fills, strokes, canvas nodes, focus rings. | 6.4:1 |
+| `--accent-text` | `#FF5A1F` | Accent glyphs on dark. | 6.4:1 |
+| `--accent-on` | `#0A0A0A` | Glyphs sitting on the accent. | 15.2:1 on accent |
+| `--accent-deep` | `#D8410F` | Hover for accent fills. |  |
+| `--signal` | `#22C55E` | Availability dot and form success **only**. Never decorative. | 8.6:1 |
+
+Chosen in review over Acid `#D8FF3E` and Ultramarine `#4D5EFF`. Editing the four
+accent values re-themes the whole site including the canvas, which reads
+`--accent` at runtime and watches for changes.
+
+**Colour strategy: restrained, with one committed region.** Neutrals plus a
+single accent everywhere, except the closing band above the footer where the
+accent owns the full bleed. Accent is never scattered as decoration.
+
+### Type
+
+- **Geist** (`--font-sans`) — display and body. Neo-grotesque, variable weight.
+- **Chivo Mono** (`--font-mono`) — the same face the reference uses. Restricted
+  to labels that name a value, a duration, or an identifier: the `.kicker`
+  class, process step numbers and durations, the tech stack, form field labels.
+  Mono is never used as a costume for "technical".
+
+Both self-hosted through `next/font` — no external request, no layout shift.
+
+Scale is fluid with no breakpoint jumps:
+
+| Token | Clamp | Line height | Tracking |
+|---|---|---|---|
+| `--text-display` | `clamp(2.75rem, 9vw, 6rem)` | 0.9 | −0.035em |
+| `--text-title` | `clamp(2rem, 5.2vw, 3.75rem)` | 0.95 | −0.03em |
+| `--text-lead` | `clamp(1.125rem, 1.6vw, 1.5rem)` | 1.45 | −0.015em |
+| `.kicker` | `0.6875rem` | — | 0.18em, uppercase |
+
+Body measure is capped by `.measure` (68ch). Display is capped at 6rem.
+
+### Layout
+
+- `.gutter` — `padding-inline: clamp(1.25rem, 5vw, 5rem)`. The only horizontal
+  inset in the system; every section uses it.
+- 12-column grid at `lg`, single column below. Sections pair a 4–5 column
+  heading block against a 6–7 column content block, offset rather than centred.
+- Separation is by **hairline rule and whitespace**, never by card. There are no
+  boxed cards on the page; the one bordered grid (tech stack) is a single
+  bordered container split by 1px gaps, not four floating cards.
+- Section rhythm: `py-24 sm:py-36`, with more space above a heading than below.
+
+### Easing
+
+`--ease-out-expo` `cubic-bezier(0.16, 1, 0.3, 1)` for movement,
+`--ease-out-quart` `cubic-bezier(0.25, 1, 0.5, 1)` for opacity and colour.
+
+## Motion
+
+One orchestrated system, not scattered hover effects.
+
+| Behaviour | Where | Notes |
+|---|---|---|
+| Vector-field canvas | Hero | Spring lattice; pointer displaces nodes and heats their links toward the accent. Neighbour-indexed links (linear, not O(n²)), DPR capped at 2, wider spacing under 640px, RAF paused by IntersectionObserver and on tab blur. |
+| Word-mask reveal | All headings | Per-word `overflow:hidden` slide-up on a 55ms stagger. |
+| Rise | Everything else | Opacity + 1.5rem translate on a per-block delay. |
+| Velocity marquee | Capability ticker | Speed and skew driven by scroll velocity; reverses with scroll direction. |
+| Magnetic buttons | All CTAs | Translate toward the cursor within a radius, spring back, transform parked when settled. |
+| Custom cursor | Global | Bone dot plus lagging ring, `mix-blend-difference`, grows over interactive targets. Fine pointers only. |
+| Spotlight | Tech stack panels | Accent radial tint following the pointer via CSS custom properties — no React state per frame. |
+| Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
+
+### The two rules that keep this safe
+
+1. **Content is visible by default.** Every hidden start state is scoped to
+   `html.js`, added by an inline script in `src/app/layout.tsx` that runs before
+   the body parses *and only when `IntersectionObserver` exists*. Without JS, or
+   without the observer, nothing is hidden — the static HTML is fully readable.
+   The `useInView` hook must therefore initialise to `false` unconditionally;
+   anything environment-dependent there breaks hydration.
+2. **`prefers-reduced-motion` is a real path, not a token gesture.** It disables
+   the canvas, Lenis, the cursor, the marquee, and magnetics at the JS level
+   (each hook returns early) *and* forces every start state to its final value in
+   CSS. Content stays fully reachable.
+
+## Components
+
+Primitives live in `src/components/ui`, page chrome in `chrome`, sections in
+`sections`, the canvas in `canvas`.
+
+**Button variants are a closed set** (`solid`, `outline`, `onAccent`). Colours
+are never passed in through `className`: Tailwind orders utilities of the same
+property in the stylesheet rather than by attribute order, so an external colour
+silently loses to the variant's own. The same trap applies to `display` — use
+`max-sm:hidden`, not a bare `hidden`, against a base that sets `inline-flex`.
+
+## Accessibility
+
+Targets WCAG 2.2 AA and currently meets it:
+
+- Zero contrast failures across every rendered text node, verified against
+  computed styles rather than by eye.
+- Every input has a real `<label>`; the radio pills keep native inputs in the
+  DOM so arrow-key navigation and grouping work as standard.
+- Failed validation moves focus to the first invalid control — in an effect, so
+  the attributes have actually committed.
+- Accordion uses `aria-expanded`/`aria-controls` with `inert` on collapsed
+  panels, animated by `grid-template-rows` so it neither snaps nor traps focus.
+- Focus ring is `--accent-text` at 2px with 3px offset, globally.
+- Canvas is `aria-hidden`; the marquee's duplicated track is `aria-hidden`.
+- Skip link to `#main`.
+
+## What is not real yet
+
+`src/content/site.ts` marks these explicitly. Nothing on the page invents a
+client, a metric, a testimonial, or an award.
+
+- **Section 07 (Work)** is a labelled structural placeholder.
+- Phone, address, social handles, and a logo asset are absent by design.

@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   CODART — design tokens
+   Palette structure derived from the pinned reference (rig.ai): a warm bone
+   foreground on layered near-blacks, exactly one hot accent, one signal green.
+   The hue itself is Codart's own and is swapped via [data-accent] during review.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Foreground */
+  /* Contrast ratios are against --ink-900, the default surface.
+     bone       17.1:1
+     bone-dim    8.0:1
+     bone-faint  4.8:1 — the floor. It carries the mono labels and every input
+                 placeholder, both of which are small text, so it may not be
+                 dimmed further however tempting that looks. */
+  --bone: #f0ede6;
+  --bone-dim: #a8a49b;
+  --bone-faint: #807d77;
+
+  /* Layered grounds — five steps, used for real depth rather than decoration */
+  --ink-950: #050505;
+  --ink-900: #0a0a0a;
+  --ink-800: #0f0f0f;
+  --ink-700: #161616;
+  --ink-600: #232323;
+  --ink-500: #333230;
+
+  /* Signal — reserved for availability + form success. Never decorative. */
+  --signal: #22c55e;
+
+  /* Accent — Molten. Chosen in review over Acid (#D8FF3E) and Ultramarine
+     (#4D5EFF). Changing the four values below re-themes the entire site,
+     including the canvas, which reads --accent at runtime.
+       --accent      fills, strokes, canvas nodes    6.4:1 on ink-900
+       --accent-text glyphs on dark                  6.4:1 on ink-900
+       --accent-on   glyphs sitting on the accent   15.2:1 on the accent
+       --accent-deep hover state for accent fills */
+  --accent: #ff5a1f;
+  --accent-text: #ff5a1f;
+  --accent-on: #0a0a0a;
+  --accent-deep: #d8410f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-bone-faint: var(--bone-faint);
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-on: var(--accent-on);
+  --color-accent-deep: var(--accent-deep);
+  --color-signal: var(--signal);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-chivo-mono), ui-monospace, monospace;
+
+  /* Display scale — capped at 6rem per the craft floor, fluid with no
+     breakpoint jumps. */
+  --text-display: clamp(2.75rem, 9vw, 6rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-title: clamp(2rem, 5.2vw, 3.75rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.015em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-out-expo) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================================================== */
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    background-color: var(--ink-950);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Lenis owns scrolling; this is the no-JS / reduced-motion fallback. */
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ink-950);
+    color: var(--bone);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-on);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* The custom cursor replaces the native one only where it is actually drawn. */
+  @media (hover: hover) and (pointer: fine) {
+    body[data-cursor="on"],
+    body[data-cursor="on"] * {
+      cursor: none;
+    }
+  }
+}
+
+@layer components {
+  /* The one kicker in the system — a measurement/identifier label, not a
+     decorative eyebrow. Used where a value is being named, not on every section. */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+  }
+
+  .rule {
+    height: 1px;
+    background-color: var(--ink-600);
+  }
+
+  /* Word-mask reveal.
+     Every hidden starting state is scoped to `html.js`, which is set by a tiny
+     inline script before the body parses. So the static HTML is fully readable
+     on its own — if the script or hydration never runs, nothing is hidden — and
+     when JS is present the start state applies from the very first paint, with
+     no flash of content appearing and then hiding. */
+  .reveal-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .reveal-word > span {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .js [data-reveal="pending"] .reveal-word > span {
+    transform: translateY(105%);
+  }
+
+  [data-reveal="in"] .reveal-word > span {
+    transform: translateY(0);
+    transition: transform 1s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  /* Shared entrance for non-headline blocks. */
+  [data-rise] {
+    opacity: 1;
+  }
+
+  .js [data-rise="pending"] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  [data-rise="in"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.9s var(--ease-out-quart),
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: var(--rise-delay, 0ms);
+  }
+}
+
+@layer utilities {
+  .measure {
+    max-width: 68ch;
+  }
+
+  .gutter {
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--ink-600);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--ink-600);
+  }
+}
+
+/* Real reduced-motion path: the canvas, smooth scroll, marquee and every
+   transform are switched off and all content resolves to its final state. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis),
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal="pending"] .reveal-word > span,
+  .js [data-reveal="in"] .reveal-word > span {
+    transform: none !important;
+  }
+
+  .js [data-rise="pending"],
+  .js [data-rise="in"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
