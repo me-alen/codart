@@ -18,7 +18,7 @@ npm install && npm run dev
 
 | File | What lives there |
 |---|---|
-| `src/content/site.ts` | **Every string on the site.** Copy, services, process, FAQ, form options. Edit here, not in components. |
+| `src/content/site.ts` | **Every string on the site.** Copy, services, process, FAQ, form options, and the project list. Edit here, not in components. |
 | `src/app/globals.css` | Every design token. Changing the four `--accent` values re-themes the whole site, canvas included. |
 | `src/lib/contact.ts` | The contact form's only connection to the outside world. |
 
@@ -70,14 +70,21 @@ is the favicon.
 Inside the app the wordmark is `src/components/ui/Wordmark.tsx`, which draws the
 same square molten dot in `em` units so every placement matches.
 
+## Project screenshots
+
+Work thumbnails live in `public/work/` and are referenced by the `image` field
+on each entry in `work.groups`. Roughly 16:9 is ideal — they are cropped to that
+from the **top** edge, so put the interesting part of the page at the top. Any
+entry without an `image` renders the Codart mark instead of leaving a gap.
+
 ## Before launch
 
 - [ ] Add address and social handles in `src/content/site.ts` (the footer and the
       JSON-LD both read from there).
 - [ ] Point `NEXT_PUBLIC_CONTACT_ENDPOINT` at the real backend and send a test
       enquiry.
-- [ ] Confirm the Work section's three group labels read the way you want
-      (`Live` / `In production` / `Private`) — they are in `work.groups`.
+- [ ] Add an Alchemy screenshot to `public/work/` and set `image` on its entry
+      in `work.groups`. Until then it falls back to the Codart mark.
 
 ## Notes for whoever works on this next
 

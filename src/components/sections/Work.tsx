@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { work } from "@/content/site";
 import { RevealText, Rise } from "@/components/ui/Reveal";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 /** Only drawn for rows that actually go somewhere. */
 function LinkArrow() {
@@ -23,16 +25,49 @@ function LinkArrow() {
   );
 }
 
+/**
+ * Screenshots are wide, and the part worth seeing is the top of the page, so
+ * they are cropped to a consistent 16:9 from the top edge rather than centred.
+ * A project with no shot yet gets the Codart mark instead of a gap.
+ */
+function Thumb({ src, name }: { src?: string; name: string }) {
+  if (!src) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-sm border border-ink-600 bg-ink-800"
+      >
+        <Wordmark className="text-lg font-semibold tracking-[-0.03em] text-ink-500 select-none" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative aspect-[16/9] overflow-hidden rounded-sm border border-ink-600 bg-ink-800">
+      <Image
+        src={src}
+        alt={`${name} — screenshot`}
+        fill
+        /* Matches the grid: 3/12 at lg, 4/12 at sm, full width below. */
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 100vw"
+        className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/row:scale-[1.03]"
+      />
+    </div>
+  );
+}
+
 function Row({
   name,
   kind,
   body,
   href,
+  image,
 }: {
   name: string;
   kind: string;
   body: string;
   href?: string;
+  image?: string;
 }) {
   const heading = (
     <span className="flex items-baseline gap-2">
@@ -42,26 +77,37 @@ function Row({
   );
 
   return (
-    <div className="grid gap-3 sm:grid-cols-12 sm:gap-8">
-      <p className="kicker sm:col-span-2 sm:pt-2">{kind}</p>
-
-      <h4 className="text-xl font-medium tracking-[-0.025em] sm:col-span-4 sm:text-2xl">
+    <div className="group/row grid gap-5 sm:grid-cols-12 sm:gap-8">
+      <div className="sm:col-span-4 lg:col-span-3">
         {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex transition-colors duration-300 hover:text-accent-text"
-          >
-            {heading}
-            <span className="sr-only"> (opens in a new tab)</span>
+          <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+            <Thumb src={image} name={name} />
           </a>
         ) : (
-          heading
+          <Thumb src={image} name={name} />
         )}
-      </h4>
+      </div>
 
-      <p className="text-[0.9375rem] leading-relaxed text-bone-dim sm:col-span-6">
+      <div className="sm:col-span-8 lg:col-span-4">
+        <p className="kicker">{kind}</p>
+        <h4 className="mt-3 text-xl font-medium tracking-[-0.025em] sm:text-2xl">
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex transition-colors duration-300 hover:text-accent-text"
+            >
+              {heading}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            heading
+          )}
+        </h4>
+      </div>
+
+      <p className="text-[0.9375rem] leading-relaxed text-bone-dim sm:col-span-12 lg:col-span-5">
         {body}
       </p>
     </div>
@@ -99,7 +145,7 @@ export function Work() {
             <ul className="mt-6">
               {group.items.map((item, i) => (
                 <Rise key={item.name} delay={i * 90}>
-                  <li className="hairline-t py-8 sm:py-9">
+                  <li className="hairline-t py-8 sm:py-10">
                     <Row {...item} />
                   </li>
                 </Rise>

@@ -96,17 +96,17 @@ names, founding year, pricing.
 Real work, confirmed by the user and grouped by what can be shown publicly.
 
 **Public, linkable**
-- **Terresta** — real estate. Property launch sites; the linked build is AMORA by
-  Veegaland Homes, Maradu, Kochi (`https://veegalandamorakochi.com/`). One of several
-  made for them.
+- **Terresta** — the client: a group handling flat sales across multiple builders.
+  Codart builds the launch site for each project, and each ships under the *builder's*
+  brand rather than Terresta's. Linked example: AMORA, a Veegaland Homes project in
+  Maradu, Kochi (`https://veegalandamorakochi.com/`). One of several built for the group.
 - **Pour an Ocean** — browser falling-sand game (`https://pour-an-ocean.vercel.app/`).
 - **Portfolio** — personal site with switchable visual treatments
   (`https://alen-francis.vercel.app/`).
 
-**In production (own products, no public URL)**
+**In development (own products, no public URL)**
 - **GreyNote** — universal notepad with multi-level sync across macOS, Windows, Linux,
-  Android and iOS. *The user wrote "GrayNote"; the app's own UI reads "GreyNote", which
-  is the spelling the site uses. Confirm which is canonical.*
+  Android and iOS. Spelling confirmed by the user as **GreyNote**.
 - **Alchemy** — crafting game with a levelling architecture for discovering elements.
 
 **Private (client system, not linkable)**

@@ -199,7 +199,7 @@ export const stack = {
   ],
 } as const;
 
-export type ProjectStatus = "public" | "production" | "private";
+export type ProjectStatus = "public" | "development" | "private";
 
 export type Project = {
   name: string;
@@ -207,6 +207,12 @@ export type Project = {
   body: string;
   /** Omitted for anything not publicly reachable. */
   href?: string;
+  /**
+   * Screenshot in /public/work, roughly 16:9. Omit it and the row falls back to
+   * the Codart mark, so a project without a shot still holds its place in the
+   * grid instead of collapsing.
+   */
+  image?: string;
 };
 
 /**
@@ -226,32 +232,36 @@ export const work = {
         {
           name: "Terresta",
           kind: "Real estate",
-          body: "Property launch sites built to convert enquiries rather than just look good — floor plans, pricing, location and a booking flow in one scroll. The linked build is AMORA by Veegaland Homes in Maradu, Kochi; it is one of several we have made for them.",
+          body: "Terresta handles flat sales across a range of builders, and we build the launch site for each project — floor plans, pricing, location and enquiry capture in one scroll. Every site ships under the builder's own brand rather than Terresta's. The linked one is AMORA, a Veegaland Homes project in Maradu, Kochi; it is one of several we have built for the group.",
           href: "https://veegalandamorakochi.com/",
+          image: "/work/terresta.jpg",
         },
         {
           name: "Pour an Ocean",
           kind: "Game",
           body: "A falling-sand simulation that runs entirely in the browser. Pour sand, flood it with water, and deep pools start growing kelp, coral and the fish that live between them. Built to see how much simulation a single canvas can carry before it drops a frame.",
           href: "https://pour-an-ocean.vercel.app/",
+          image: "/work/pour-an-ocean.webp",
         },
         {
           name: "Portfolio",
           kind: "Personal site",
           body: "A personal portfolio with several switchable visual treatments over the same content — a working argument that structure and style are separable.",
           href: "https://alen-francis.vercel.app/",
+          image: "/work/portfolio.webp",
         },
       ],
     },
     {
-      status: "production" as ProjectStatus,
-      label: "In production",
+      status: "development" as ProjectStatus,
+      label: "In Development",
       note: "Our own products.",
       items: [
         {
           name: "GreyNote",
           kind: "Cross-platform app",
           body: "A universal notepad with multi-level sync across macOS, Windows, Linux, Android and iOS. The hard part is not the editor — it is conflict resolution when two devices edit the same note offline and both think they are right.",
+          image: "/work/greynote.webp",
         },
         {
           name: "Alchemy",
@@ -269,6 +279,7 @@ export const work = {
           name: "ShiftCare",
           kind: "Healthcare scheduling",
           body: "Doctor shift scheduling for clinics and hospitals. Multi-tenant from the ground up, with row-level security so one organisation can never read another's roster, plus hour tracking and reporting.",
+          image: "/work/shiftcare.webp",
         },
       ],
     },
