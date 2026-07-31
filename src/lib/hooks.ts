@@ -80,73 +80,11 @@ export function useScrollVelocity() {
   return { velocity, direction };
 }
 
-/**
- * Pulls an element toward the cursor within `radius`, releasing with a spring.
- * Disabled on coarse pointers and under reduced motion.
+/*
+ * There was a useMagnetic hook here that pulled buttons toward the cursor.
+ * It was removed deliberately: it is the most template-like interaction in this
+ * category, it moves the target away from where the visitor aimed, and every
+ * instance held a window pointermove listener plus a RAF loop that never idled
+ * (seven of them across the page). The buttons keep their colour transition and
+ * the arrow that steps forward on hover, which is enough.
  */
-export function useMagnetic<T extends HTMLElement>(strength = 0.35, radius = 90) {
-  const ref = useRef<T>(null);
-  const reduced = useReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    let raf = 0;
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
-
-    const onMove = (e: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const distance = Math.hypot(dx, dy);
-      const reach = radius + Math.max(rect.width, rect.height) / 2;
-
-      if (distance < reach) {
-        target.x = dx * strength;
-        target.y = dy * strength;
-      } else {
-        target.x = 0;
-        target.y = 0;
-      }
-    };
-
-    const onLeave = () => {
-      target.x = 0;
-      target.y = 0;
-    };
-
-    const tick = () => {
-      current.x += (target.x - current.x) * 0.15;
-      current.y += (target.y - current.y) * 0.15;
-
-      // Park the transform entirely once it is visually settled.
-      if (Math.abs(current.x) < 0.01 && Math.abs(current.y) < 0.01) {
-        current.x = 0;
-        current.y = 0;
-        el.style.transform = "";
-      } else {
-        el.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0)`;
-      }
-
-      raf = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerleave", onLeave, { passive: true });
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
-      cancelAnimationFrame(raf);
-      el.style.transform = "";
-    };
-  }, [strength, radius, reduced]);
-
-  return ref;
-}

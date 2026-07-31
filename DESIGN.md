@@ -97,10 +97,20 @@ One orchestrated system, not scattered hover effects.
 | Word-mask reveal | All headings | Per-word `overflow:hidden` slide-up on a 55ms stagger. |
 | Rise | Everything else | Opacity + 1.5rem translate on a per-block delay. |
 | Velocity marquee | Capability ticker | Speed and skew driven by scroll velocity; reverses with scroll direction. |
-| Magnetic buttons | All CTAs | Translate toward the cursor within a radius, spring back, transform parked when settled. |
+| Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. Deliberately small — see below. |
 | Custom cursor | Global | Bone dot plus lagging ring, `mix-blend-difference`, grows over interactive targets. Fine pointers only. |
 | Spotlight | Tech stack panels | Accent radial tint following the pointer via CSS custom properties — no React state per frame. |
 | Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
+
+### Removed on purpose
+
+Buttons used to follow the cursor magnetically. That was cut, and should not come
+back without a reason: it is the most template-like interaction in this category,
+it moves the target away from where the visitor aimed (worst on the form's submit
+and near screen edges), and each instance held a window `pointermove` listener
+plus a RAF loop that never idled — seven of them across the page. The distinctive
+motion is the canvas, the marquee and the live brief; the buttons do not need to
+compete with it.
 
 ### The two rules that keep this safe
 

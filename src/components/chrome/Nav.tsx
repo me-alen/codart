@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
-import { MagneticLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 function HomeLink({ className = "" }: { className?: string }) {
@@ -80,9 +80,9 @@ export function Nav() {
                 class already sets inline-flex, and Tailwind orders display
                 utilities in the stylesheet rather than by attribute order, so a
                 bare `hidden` loses. A media-query variant wins cleanly. */}
-            <MagneticLink href={nav.cta.href} className="max-sm:hidden">
+            <ButtonLink href={nav.cta.href} className="max-sm:hidden">
               {nav.cta.label}
-            </MagneticLink>
+            </ButtonLink>
 
             <button
               type="button"
@@ -141,12 +141,12 @@ export function Nav() {
             >
               {site.email}
             </a>
-            <MagneticLink
+            <ButtonLink
               href={nav.cta.href}
               className="w-full justify-center"
             >
               {nav.cta.label}
-            </MagneticLink>
+            </ButtonLink>
           </div>
         </div>
       </div>

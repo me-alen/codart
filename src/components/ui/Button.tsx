@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { useMagnetic } from "@/lib/hooks";
 
 /* Variants are a closed set rather than something callers patch through
    className: Tailwind orders utilities of the same property in the stylesheet,
@@ -11,9 +8,12 @@ import { useMagnetic } from "@/lib/hooks";
    button as it appears on the accent band. */
 type Variant = "solid" | "outline" | "onAccent";
 
+/* Motion here is deliberately small: a colour transition, the arrow stepping
+   forward, and a press state. No cursor-following — see the note in lib/hooks. */
 const base =
   "group relative inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium " +
-  "transition-colors duration-300 ease-[var(--ease-out-quart)] disabled:pointer-events-none disabled:opacity-50";
+  "transition-[color,background-color,border-color,transform] duration-300 ease-[var(--ease-out-quart)] " +
+  "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   solid: "bg-accent text-accent-on hover:bg-accent-deep",
@@ -22,7 +22,7 @@ const variants: Record<Variant, string> = {
     "border border-accent-on/35 text-accent-on hover:border-accent-on hover:bg-accent-on/10",
 };
 
-/** The arrow is the one motion the button owns — it steps forward on hover. */
+/** The one motion the button owns — it steps forward on hover. */
 function Arrow() {
   return (
     <svg
@@ -44,7 +44,7 @@ function Arrow() {
   );
 }
 
-type MagneticLinkProps = {
+type ButtonLinkProps = {
   href: string;
   children: ReactNode;
   variant?: Variant;
@@ -52,14 +52,13 @@ type MagneticLinkProps = {
   withArrow?: boolean;
 };
 
-export function MagneticLink({
+export function ButtonLink({
   href,
   children,
   variant = "solid",
   className = "",
   withArrow = true,
-}: MagneticLinkProps) {
-  const ref = useMagnetic<HTMLAnchorElement>();
+}: ButtonLinkProps) {
   const isInternal = href.startsWith("/") || href.startsWith("#");
 
   const content = (
@@ -71,35 +70,33 @@ export function MagneticLink({
 
   if (isInternal) {
     return (
-      <Link ref={ref} href={href} className={`${base} ${variants[variant]} ${className}`}>
+      <Link href={href} className={`${base} ${variants[variant]} ${className}`}>
         {content}
       </Link>
     );
   }
 
   return (
-    <a ref={ref} href={href} className={`${base} ${variants[variant]} ${className}`}>
+    <a href={href} className={`${base} ${variants[variant]} ${className}`}>
       {content}
     </a>
   );
 }
 
-type MagneticButtonProps = ComponentPropsWithoutRef<"button"> & {
+type ButtonProps = ComponentPropsWithoutRef<"button"> & {
   variant?: Variant;
   withArrow?: boolean;
 };
 
-export function MagneticButton({
+export function Button({
   variant = "solid",
   withArrow = true,
   className = "",
   children,
   ...props
-}: MagneticButtonProps) {
-  const ref = useMagnetic<HTMLButtonElement>();
-
+}: ButtonProps) {
   return (
-    <button ref={ref} className={`${base} ${variants[variant]} ${className}`} {...props}>
+    <button className={`${base} ${variants[variant]} ${className}`} {...props}>
       {children}
       {withArrow ? <Arrow /> : null}
     </button>

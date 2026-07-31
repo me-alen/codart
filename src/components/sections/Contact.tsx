@@ -9,7 +9,7 @@ import {
   type FieldErrors,
   type ProjectType,
 } from "@/lib/contact";
-import { MagneticButton, MagneticLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { ChoiceGroup, Honeypot, TextArea, TextField } from "@/components/ui/Field";
 import { RevealText } from "@/components/ui/Reveal";
 
@@ -275,9 +275,9 @@ export function Contact() {
                 />
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <MagneticButton type="submit" disabled={status === "submitting"}>
+                  <Button type="submit" disabled={status === "submitting"}>
                     {status === "submitting" ? "Sending…" : "Send enquiry"}
-                  </MagneticButton>
+                  </Button>
 
                   {status === "error" ? (
                     <p role="alert" className="text-sm text-bone-dim">
@@ -304,9 +304,9 @@ export function Contact() {
           <p className="text-2xl font-semibold tracking-[-0.03em] text-accent-on sm:text-3xl">
             Still deciding? Talk it through with us first.
           </p>
-          <MagneticLink href={`mailto:${site.email}`} variant="onAccent">
+          <ButtonLink href={`mailto:${site.email}`} variant="onAccent">
             {site.email}
-          </MagneticLink>
+          </ButtonLink>
         </div>
       </div>
     </section>

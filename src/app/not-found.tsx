@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { MagneticLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
@@ -18,7 +18,7 @@ export default function NotFound() {
       </p>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
-        <MagneticLink href="/">Back to the home page</MagneticLink>
+        <ButtonLink href="/">Back to the home page</ButtonLink>
         <Link
           href={`mailto:${site.email}`}
           className="px-2 text-sm text-bone-dim underline decoration-1 underline-offset-4 transition-colors hover:text-bone"

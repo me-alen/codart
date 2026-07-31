@@ -2,7 +2,7 @@
 
 import { hero, site } from "@/content/site";
 import { VectorField } from "@/components/canvas/VectorField";
-import { MagneticLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { RevealText, Rise } from "@/components/ui/Reveal";
 
 export function Hero() {
@@ -36,10 +36,10 @@ export function Hero() {
         </Rise>
 
         <Rise delay={340} className="mt-10 flex flex-wrap items-center gap-3 sm:mt-12">
-          <MagneticLink href={hero.primary.href}>{hero.primary.label}</MagneticLink>
-          <MagneticLink href={hero.secondary.href} variant="outline" withArrow={false}>
+          <ButtonLink href={hero.primary.href}>{hero.primary.label}</ButtonLink>
+          <ButtonLink href={hero.secondary.href} variant="outline" withArrow={false}>
             {hero.secondary.label}
-          </MagneticLink>
+          </ButtonLink>
         </Rise>
       </div>
 
