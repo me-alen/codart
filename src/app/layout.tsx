@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/content/site";
 import { Cursor } from "@/components/chrome/Cursor";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const geist = Geist({
@@ -59,8 +60,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
-  colorScheme: "dark",
+  // Matches --ink-950 in each theme, so the browser chrome follows the page.
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
+  ],
+  colorScheme: "dark light",
 };
 
 const jsonLd = {
@@ -73,11 +78,19 @@ const jsonLd = {
   logo: `${site.url}/brand/logo-white.svg`,
   slogan: site.tagline,
   description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.location.city,
+    addressRegion: site.location.region,
+    addressCountry: site.location.countryCode,
+  },
+  areaServed: "Worldwide",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     email: site.email,
     telephone: site.phone,
+    areaServed: "Worldwide",
     availableLanguage: ["English"],
   },
 };
@@ -94,6 +107,11 @@ export default function RootLayout({
       className={`${geist.variable} ${chivoMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Resolves the theme before the body parses, so the first paint is
+            already correct and there is no flash of the wrong one. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {/* Runs before the rest of the body parses. Every animated start state
             is scoped to html.js, so without this class the page renders fully

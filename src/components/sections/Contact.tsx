@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contact, site } from "@/content/site";
 import {
   submitEnquiry,
   validate,
   type EnquiryPayload,
   type FieldErrors,
-  type ProjectType,
 } from "@/lib/contact";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { ChoiceGroup, Honeypot, TextArea, TextField } from "@/components/ui/Field";
+import { Honeypot, TextArea, TextField } from "@/components/ui/Field";
 import { RevealText } from "@/components/ui/Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -18,17 +17,15 @@ type Status = "idle" | "submitting" | "success" | "error";
 const empty = {
   name: "",
   email: "",
+  phone: "",
   company: "",
-  projectType: "" as ProjectType | "",
-  budget: "",
-  timeline: "",
   message: "",
   _hp: "",
 };
 
-/** A filled value renders in bone; an unfilled one stays a dimmed prompt. */
+/** A filled value renders in full contrast; an unfilled one stays a prompt. */
 function Slot({ value, placeholder }: { value?: string; placeholder: string }) {
-  const filled = Boolean(value);
+  const filled = Boolean(value?.trim());
   return (
     <span
       className={`transition-colors duration-500 ${
@@ -67,27 +64,11 @@ export function Contact() {
     }
   };
 
-  const labels = useMemo(
-    () => ({
-      type: contact.projectTypes.find((t) => t.value === values.projectType)?.label,
-      budget: contact.budgets.find((b) => b.value === values.budget)?.label,
-      timeline: contact.timelines
-        .find((t) => t.value === values.timeline)
-        ?.label.toLowerCase(),
-    }),
-    [values.projectType, values.budget, values.timeline],
-  );
-
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (status === "submitting") return;
 
-    const payload: Partial<EnquiryPayload> = {
-      ...values,
-      projectType: (values.projectType || undefined) as ProjectType | undefined,
-    };
-
-    const found = validate(payload);
+    const found = validate(values);
     if (Object.keys(found).length > 0) {
       focusOnError.current = true;
       setErrors(found);
@@ -98,7 +79,7 @@ export function Contact() {
     setErrors({});
     setStatus("submitting");
 
-    const result = await submitEnquiry(payload as EnquiryPayload);
+    const result = await submitEnquiry(values as EnquiryPayload);
 
     if (result.ok) {
       setStatus("success");
@@ -113,27 +94,34 @@ export function Contact() {
     <section id="contact" className="border-t border-ink-600 bg-ink-900">
       <div className="gutter py-24 sm:py-36">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
-          {/* Brief preview — the form talking back. */}
+          {/* The enquiry card — the form talking back as it is filled in. */}
           <div className="lg:col-span-5">
             <h2 className="text-title max-w-[12ch] font-semibold text-balance">
               <RevealText text={contact.title} accentWords={["building"]} />
             </h2>
             <p className="measure mt-6 text-base text-bone-dim">{contact.lead}</p>
 
-            <div className="mt-12 border-l border-accent pl-6 sm:mt-16">
-              <p className="kicker">Your brief so far</p>
-              {/* The connecting words sit at bone-dim so the visitor's own
-                  answers are the brightest thing in the sentence. */}
-              <p
-                aria-hidden="true"
-                className="mt-5 text-xl leading-relaxed tracking-[-0.02em] text-pretty text-bone-dim sm:text-2xl"
-              >
-                <Slot value={labels.type} placeholder="A project" /> for{" "}
-                <Slot value={values.company} placeholder="your company" />, budget{" "}
-                <Slot value={labels.budget} placeholder="to be discussed" />, starting{" "}
-                <Slot value={labels.timeline} placeholder="when you are ready" />.
-                Contact:{" "}
-                <Slot value={values.name} placeholder="your name" />.
+            <div
+              aria-hidden="true"
+              className="mt-12 border-l border-accent pl-6 sm:mt-16"
+            >
+              <p className="kicker">What we will receive</p>
+              <p className="mt-5 text-2xl leading-tight font-medium tracking-[-0.025em] text-pretty">
+                <Slot value={values.name} placeholder="Your name" />
+              </p>
+              <p className="mt-2 text-base text-bone-dim">
+                <Slot value={values.company} placeholder="Your company" />
+              </p>
+              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm">
+                <Slot value={values.email} placeholder="you@company.com" />
+                <span className="text-bone-faint">·</span>
+                <Slot value={values.phone} placeholder="your number" />
+              </p>
+              <p className="measure mt-5 text-[0.9375rem] leading-relaxed text-bone-dim">
+                <Slot
+                  value={values.message}
+                  placeholder="What you are building, in a sentence or two."
+                />
               </p>
             </div>
 
@@ -166,6 +154,9 @@ export function Contact() {
                   {site.phoneDisplay}
                 </a>
                 .
+              </p>
+              <p className="text-bone-faint">
+                {site.location.display} — {site.reach.toLowerCase()}.
               </p>
             </div>
           </div>
@@ -204,17 +195,18 @@ export function Contact() {
               >
                 <Honeypot value={values._hp} onChange={(v) => set("_hp", v)} />
 
+                <TextField
+                  label="Full name"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  placeholder="Your name"
+                  value={values.name}
+                  onChange={(v) => set("name", v)}
+                  error={errors.name}
+                />
+
                 <div className="grid gap-10 sm:grid-cols-2">
-                  <TextField
-                    label="Name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    placeholder="Your name"
-                    value={values.name}
-                    onChange={(v) => set("name", v)}
-                    error={errors.name}
-                  />
                   <TextField
                     label="Email"
                     name="email"
@@ -225,6 +217,18 @@ export function Contact() {
                     value={values.email}
                     onChange={(v) => set("email", v)}
                     error={errors.email}
+                  />
+                  <TextField
+                    label="Phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    autoComplete="tel"
+                    inputMode="tel"
+                    placeholder="+91 98765 43210"
+                    value={values.phone}
+                    onChange={(v) => set("phone", v)}
+                    error={errors.phone}
                   />
                 </div>
 
@@ -237,41 +241,13 @@ export function Contact() {
                   onChange={(v) => set("company", v)}
                 />
 
-                <ChoiceGroup
-                  label="What kind of project"
-                  name="projectType"
-                  required
-                  options={contact.projectTypes}
-                  value={values.projectType}
-                  onChange={(v) => set("projectType", v as ProjectType)}
-                  error={errors.projectType}
-                />
-
-                <ChoiceGroup
-                  label="Budget"
-                  name="budget"
-                  options={contact.budgets}
-                  value={values.budget}
-                  onChange={(v) => set("budget", v)}
-                />
-
-                <ChoiceGroup
-                  label="Timeline"
-                  name="timeline"
-                  options={contact.timelines}
-                  value={values.timeline}
-                  onChange={(v) => set("timeline", v)}
-                />
-
                 <TextArea
-                  label="What are you building"
+                  label="Project details"
                   name="message"
-                  required
                   rows={5}
                   placeholder="What the software needs to do, and what is prompting it now."
                   value={values.message}
                   onChange={(v) => set("message", v)}
-                  error={errors.message}
                 />
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">

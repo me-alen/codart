@@ -17,16 +17,12 @@
  * mailto: fallback, so a lead is never silently lost.
  */
 
-export type ProjectType = "web" | "mobile" | "ai" | "cloud" | "other";
-
 export type EnquiryPayload = {
   name: string;
   email: string;
+  phone: string;
   company?: string;
-  projectType: ProjectType;
-  budget?: string;
-  timeline?: string;
-  message: string;
+  message?: string;
   /** Honeypot. Real users never fill this; a non-empty value is a bot. */
   _hp?: string;
 };
@@ -56,11 +52,9 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<SubmitResu
     const body = {
       name: payload.name.trim(),
       email: payload.email.trim(),
+      phone: payload.phone.trim(),
       company: payload.company?.trim() || undefined,
-      projectType: payload.projectType,
-      budget: payload.budget || undefined,
-      timeline: payload.timeline || undefined,
-      message: payload.message.trim(),
+      message: payload.message?.trim() || undefined,
       source: "codart.in",
       submittedAt: new Date().toISOString(),
     };
@@ -98,6 +92,16 @@ export type FieldErrors = Partial<Record<keyof EnquiryPayload, string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Deliberately permissive: international numbers vary far too much to validate
+ * by shape, and rejecting a real number is worse than accepting a bad one. We
+ * only insist on enough digits to be a plausible phone number.
+ */
+export function isPlausiblePhone(value: string): boolean {
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
 export function validate(payload: Partial<EnquiryPayload>): FieldErrors {
   const errors: FieldErrors = {};
 
@@ -111,15 +115,10 @@ export function validate(payload: Partial<EnquiryPayload>): FieldErrors {
     errors.email = "That does not look like a complete email address.";
   }
 
-  if (!payload.projectType) {
-    errors.projectType = "Pick the closest match.";
-  }
-
-  const message = payload.message?.trim() ?? "";
-  if (!message) {
-    errors.message = "A sentence or two about the project is enough.";
-  } else if (message.length < 20) {
-    errors.message = "A little more detail will get you a more useful reply.";
+  if (!payload.phone?.trim()) {
+    errors.phone = "We need a phone number to reach you on.";
+  } else if (!isPlausiblePhone(payload.phone)) {
+    errors.phone = "Please include the full number, with country code.";
   }
 
   return errors;

@@ -14,9 +14,17 @@ export const site = {
   url: "https://codart.in",
   email: "hello@codart.in",
   /** E.164 for tel:/JSON-LD, spaced for display, digits-only for wa.me. */
-  phone: "+919755578232",
-  phoneDisplay: "+91 97555 78232",
-  whatsapp: "919755578232",
+  phone: "+918075164171",
+  phoneDisplay: "+91 80751 64171",
+  whatsapp: "918075164171",
+  location: {
+    city: "Kochi",
+    region: "Kerala",
+    country: "India",
+    countryCode: "IN",
+    display: "Kochi, Kerala, India",
+  },
+  reach: "Remote-first · Serving clients worldwide",
   tagline: "Engineering the Future.",
   description:
     "Codart is a small senior team that designs, builds and operates custom software — web platforms, mobile apps, AI features and the infrastructure underneath them.",
@@ -60,19 +68,19 @@ export const marquee = [
 ] as const;
 
 export const approach = {
-  title: "Most agencies hand you a repository and disappear.",
-  body: "That is the moment software starts to rot. The team that made every architectural decision walks away, and the people left holding it have to reverse-engineer intent from code. We do not work that way — we stay on the systems we build, which is precisely why we build them the way we do.",
+  title: "We stay on what we build.",
+  body: "Software is not finished when it ships — that is when it starts meeting reality. We keep running the systems we build, and knowing we will be the ones maintaining them changes how we design them in the first place. Three commitments follow from that, and they shape every project we take on.",
   points: [
     {
-      title: "The people who scope it are the people who build it",
-      body: "There is no bench of juniors behind the pitch and no account manager translating between you and the engineers. You talk to the founders, and the founders write the code. It makes estimates honest, because the person giving them has to live with them.",
+      title: "You talk to us, and we write the code",
+      body: "We are a small senior team, and the founders are hands-on in the codebase. The people who scope your project are the people who build it, so nothing is lost in translation and the estimate comes from whoever has to honour it.",
     },
     {
       title: "We build it, then we run it",
       body: "An engagement does not end at handover. We monitor, maintain and keep improving what we ship. Knowing we will be the ones woken up by an alert at 3am changes what we are willing to put into production in the first place.",
     },
     {
-      title: "Something real in production early",
+      title: "We get something real into production early",
       body: "You should be using a working piece of your own software within weeks. Not a prototype, not a slide — a deployed thing that does one useful job. Everything after that is an argument with reality rather than with a specification.",
     },
   ],
@@ -182,15 +190,45 @@ export const stack = {
   groups: [
     {
       label: "Front end",
-      items: ["TypeScript", "React", "Next.js", "React Native", "Swift", "Kotlin"],
+      items: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Angular",
+        "Vue.js",
+        "Svelte",
+        "React Native",
+        "Swift",
+        "Kotlin",
+      ],
     },
     {
       label: "Back end",
-      items: ["Node.js", "Python", "Go", "PostgreSQL", "Redis", "GraphQL"],
+      items: [
+        "Node.js",
+        "Python",
+        "Java",
+        "Spring Boot",
+        "Go",
+        "PHP",
+        "Laravel",
+        "PostgreSQL",
+        "Redis",
+        "GraphQL",
+      ],
     },
     {
       label: "AI",
-      items: ["Claude", "OpenAI", "LangChain", "pgvector", "Pinecone", "Hugging Face"],
+      items: [
+        "Claude",
+        "OpenAI",
+        "Grok",
+        "Ollama",
+        "LangChain",
+        "pgvector",
+        "Pinecone",
+        "Hugging Face",
+      ],
     },
     {
       label: "Infrastructure",
@@ -318,28 +356,8 @@ export const faq = {
 
 export const contact = {
   title: "Tell us what you are building",
-  lead: "A few details are enough to start. We reply to every genuine enquiry, usually within one working day.",
+  lead: "Four fields. We reply to every genuine enquiry, usually within one working day.",
   fallback: "Prefer email?",
-  projectTypes: [
-    { value: "web", label: "Web platform" },
-    { value: "mobile", label: "Mobile app" },
-    { value: "ai", label: "AI integration" },
-    { value: "cloud", label: "Cloud & operations" },
-    { value: "other", label: "Something else" },
-  ],
-  budgets: [
-    { value: "under-5", label: "Under ₹5L" },
-    { value: "5-15", label: "₹5L – ₹15L" },
-    { value: "15-40", label: "₹15L – ₹40L" },
-    { value: "40-plus", label: "₹40L+" },
-    { value: "unsure", label: "Not sure yet" },
-  ],
-  timelines: [
-    { value: "asap", label: "As soon as possible" },
-    { value: "quarter", label: "This quarter" },
-    { value: "half", label: "Next six months" },
-    { value: "exploring", label: "Just exploring" },
-  ],
 } as const;
 
 export const footer = {

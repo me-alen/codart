@@ -19,8 +19,19 @@ npm install && npm run dev
 | File | What lives there |
 |---|---|
 | `src/content/site.ts` | **Every string on the site.** Copy, services, process, FAQ, form options, and the project list. Edit here, not in components. |
-| `src/app/globals.css` | Every design token. Changing the four `--accent` values re-themes the whole site, canvas included. |
+| `src/app/globals.css` | Every design token, for both themes. Changing the four `--accent` values re-themes the whole site, canvas included. |
 | `src/lib/contact.ts` | The contact form's only connection to the outside world. |
+
+## Themes
+
+Dark and light, toggled from the nav. `<html data-theme>` is the source of truth,
+set by a blocking inline script before first paint, so there is no flash. The
+choice persists in `localStorage`; with no saved choice the site follows the OS
+and falls back to dark.
+
+Everything resolves through the CSS variables in `globals.css`. **Do not
+hard-code a colour in a component** — it will be wrong in one of the two themes.
+The canvas is the one exception and it samples the variables at runtime.
 
 ## Wiring up the contact form
 
@@ -33,18 +44,19 @@ By default it `POST`s JSON to `NEXT_PUBLIC_CONTACT_ENDPOINT`:
 {
   "name": "Priya Nair",
   "email": "priya@acme.co",
+  "phone": "+91 98765 43210",
   "company": "Acme Logistics",
-  "projectType": "web",
-  "budget": "15-40",
-  "timeline": "quarter",
   "message": "…",
   "source": "codart.in",
   "submittedAt": "2026-07-31T09:12:00.000Z"
 }
 ```
 
-`projectType` is one of `web | mobile | ai | cloud | other`. The honeypot field
-is stripped before sending and never reaches the backend. A non-2xx response, a
+`name`, `email` and `phone` are required; `company` and `message` are optional
+and omitted when blank. Phone validation is deliberately permissive — it only
+checks for 7–15 digits, because rejecting a real international number is worse
+than accepting a malformed one. The honeypot field is stripped before sending
+and never reaches the backend. A non-2xx response, a
 network failure, or a 15-second timeout all surface an inline error with a
 `mailto:hello@codart.in` fallback, so a lead is never lost to a broken endpoint.
 

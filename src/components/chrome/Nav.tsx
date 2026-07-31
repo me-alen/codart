@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { ThemeToggle } from "@/components/chrome/ThemeToggle";
 
 function HomeLink({ className = "" }: { className?: string }) {
   return (
@@ -75,6 +76,8 @@ export function Nav() {
               </span>
               <span className="kicker">{nav.status}</span>
             </span>
+
+            <ThemeToggle />
 
             {/* max-sm:hidden, not `hidden sm:inline-flex` — the button's base
                 class already sets inline-flex, and Tailwind orders display

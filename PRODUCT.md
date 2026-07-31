@@ -75,9 +75,17 @@ Technical constraints for this surface:
 - The contact form posts to a backend the client owns and will wire separately. The site must
   expose one documented submission boundary and must not assume a particular provider.
 
-Contact: `hello@codart.in`, phone/WhatsApp `+91 97555 78232`.
+Contact: `hello@codart.in`, phone/WhatsApp `+91 80751 64171`.
+Based in Kochi, Kerala, India; remote-first, serving clients worldwide.
 
-Explicitly undecided / not yet supplied: office address, social handles, team size and
+Lead capture requires name, email and phone; company and project details are
+optional. Project type, budget and timeline were deliberately removed — they
+added friction to a form whose only job is to start a conversation.
+
+The site ships dark and light themes, toggled by the visitor and defaulting to
+the OS preference.
+
+Explicitly undecided / not yet supplied: street address, social handles, team size and
 names, founding year, pricing.
 
 ## Brand Commitments
@@ -88,8 +96,10 @@ names, founding year, pricing.
   a warm bone off-white on layered near-blacks with a single hot accent. The user has asked
   that the accent move off rig's own vermilion to something ownable, chosen from three
   candidates rendered on the real build.
-- Voice: plain and concrete. This audience distrusts overselling; claims must be specific
-  and true.
+- Voice: plain and concrete, and **first person**. The site speaks as the founders ("we"),
+  never in third person about itself. It makes no comparison to other agencies — the user
+  explicitly rejected competitor-contrast framing as bad-mouthing; commitments are stated
+  positively and stand on their own.
 
 ## Evidence on Hand
 

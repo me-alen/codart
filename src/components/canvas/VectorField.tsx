@@ -50,20 +50,24 @@ export function VectorField() {
     let raf = 0;
     let running = true;
 
-    // Read the live accent so the canvas follows the token, including while the
-    // accent switcher is flipping it during review.
+    /* The canvas cannot use CSS variables directly, so it reads them once and
+       again whenever the theme changes — otherwise the lattice would stay bone
+       coloured on a paper background and vanish. */
     let accent = "255, 90, 31";
-    const readAccent = () => {
-      const value = getComputedStyle(document.documentElement)
-        .getPropertyValue("--accent")
-        .trim();
-      const hex = value.replace("#", "");
-      if (hex.length === 6) {
-        const r = parseInt(hex.slice(0, 2), 16);
-        const g = parseInt(hex.slice(2, 4), 16);
-        const b = parseInt(hex.slice(4, 6), 16);
-        accent = `${r}, ${g}, ${b}`;
-      }
+    let ink = "240, 237, 230";
+
+    const readVar = (name: string, fallback: string) => {
+      const hex = getComputedStyle(document.documentElement)
+        .getPropertyValue(name)
+        .trim()
+        .replace("#", "");
+      if (hex.length !== 6) return fallback;
+      return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
+    };
+
+    const readTokens = () => {
+      accent = readVar("--accent", accent);
+      ink = readVar("--bone", ink);
     };
 
     const pointer = { x: -9999, y: -9999, active: false };
@@ -159,7 +163,7 @@ export function VectorField() {
             ctx.strokeStyle =
               warmth > 0.02
                 ? `rgba(${accent}, ${proximity * warmth * 0.6})`
-                : `rgba(240, 237, 230, ${proximity * 0.12})`;
+                : `rgba(${ink}, ${proximity * 0.12})`;
             ctx.stroke();
           }
 
@@ -169,7 +173,7 @@ export function VectorField() {
           ctx.fillStyle =
             heat > 0.02
               ? `rgba(${accent}, ${0.3 + heat * 0.65})`
-              : "rgba(240, 237, 230, 0.26)";
+              : `rgba(${ink}, 0.26)`;
           ctx.fill();
         }
       }
@@ -201,7 +205,7 @@ export function VectorField() {
       cancelAnimationFrame(raf);
     };
 
-    readAccent();
+    readTokens();
     build();
     raf = requestAnimationFrame(draw);
 
@@ -218,11 +222,11 @@ export function VectorField() {
     // ...and while the tab is in the background.
     const onVisibility = () => (document.hidden ? stop() : start());
 
-    // The accent switcher toggles a data attribute on <html>.
-    const accentObserver = new MutationObserver(readAccent);
-    accentObserver.observe(document.documentElement, {
+    // The theme toggle flips data-theme on <html>; re-read the tokens.
+    const themeObserver = new MutationObserver(readTokens);
+    themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-accent"],
+      attributeFilter: ["data-theme"],
     });
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -233,7 +237,7 @@ export function VectorField() {
       stop();
       resizeObserver.disconnect();
       io.disconnect();
-      accentObserver.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);

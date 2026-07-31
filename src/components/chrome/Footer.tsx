@@ -38,6 +38,12 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="sm:ml-auto sm:mr-14 sm:text-right">
+          <p className="kicker">Where we are</p>
+          <p className="mt-4 text-sm text-bone">{site.location.display}</p>
+          <p className="mt-1 text-sm text-bone-dim">{site.reach}</p>
+        </div>
+
         <nav aria-label="Footer" className="flex gap-10 sm:gap-14">
           {footer.socials.length > 0 ? (
             <ul className="flex flex-col gap-3">

@@ -41,6 +41,42 @@
   --accent-text: #ff5a1f;
   --accent-on: #0a0a0a;
   --accent-deep: #d8410f;
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+   Light theme.
+
+   Not an inversion — the same warm family read the other way round: paper
+   instead of bone, warm near-black instead of white. The accent hue is
+   unchanged, but glyph and fill roles split further apart here, because
+   #FF5A1F on paper is only 2.9:1 and cannot carry text. --accent-text drops to
+   a deep molten that clears AA; --accent stays bright for fills, where the
+   text sitting on it is near-black in both themes.
+   ------------------------------------------------------------------------ */
+[data-theme="light"] {
+  /* Contrast against --ink-950 (#FAF8F3):
+     bone 16.3:1 · bone-dim 7.3:1 · bone-faint 5.1:1 · accent-text 5.5:1 */
+  --bone: #1a1815;
+  --bone-dim: #55514a;
+  --bone-faint: #6e6960;
+
+  --ink-950: #faf8f3;
+  --ink-900: #f4f1ea;
+  --ink-800: #efebe2;
+  --ink-700: #e7e2d6;
+  --ink-600: #ddd7c8;
+  --ink-500: #c2baa8;
+
+  --signal: #15803d;
+
+  --accent: #ff5a1f;
+  --accent-text: #b8330a;
+  --accent-on: #0a0a0a;
+  --accent-deep: #e0480f;
+
+  color-scheme: light;
 }
 
 @theme inline {
@@ -102,7 +138,6 @@
 
   html {
     background-color: var(--ink-950);
-    color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
   }
 

@@ -3,8 +3,11 @@ import { RevealText, Rise } from "@/components/ui/Reveal";
 
 /**
  * The argument section. Deliberately not a three-card grid — it reads as a
- * statement followed by a numbered ledger, because the three points are the
- * evidence for the claim above them rather than three peer features.
+ * statement followed by a ledger, because the three points are the evidence for
+ * the claim above them rather than three peer features.
+ *
+ * The copy speaks in the first person throughout and makes no comparison to
+ * anyone else: this is a commitment, not a complaint about the market.
  */
 export function Approach() {
   return (
@@ -12,7 +15,7 @@ export function Approach() {
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h2 className="text-title max-w-[14ch] font-semibold text-balance">
-            <RevealText text={approach.title} accentWords={["disappear."]} />
+            <RevealText text={approach.title} accentWords={["build."]} />
           </h2>
           <Rise delay={160}>
             <p className="measure mt-7 text-base leading-relaxed text-bone-dim">

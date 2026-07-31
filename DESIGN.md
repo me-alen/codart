@@ -22,10 +22,18 @@ second source of colour anywhere in the project.
 
 ### Colour
 
-Warm bone on five layered near-blacks, one hot accent, one signal green. The
-structure comes from the pinned reference (rig.ai); the hue is Codart's own.
+Two themes over one token set. Every colour in the project resolves through the
+variables below, which is why adding light was a second block of values rather
+than a rewrite. **Never hard-code a colour in a component** — that is the rule
+that keeps both themes working.
 
-| Token | Value | Role | Contrast on `--ink-900` |
+Dark is the design's home: warm bone on five layered near-blacks, one hot accent,
+one signal green. Light is the same warm family read the other way round — paper
+instead of bone, warm near-black instead of white — not a mechanical inversion.
+
+**Dark theme** (`:root`), contrast against `--ink-900`:
+
+| Token | Value | Role | Contrast |
 |---|---|---|---|
 | `--bone` | `#F0EDE6` | Headlines, primary text. Warm, never pure white. | 17.1:1 |
 | `--bone-dim` | `#A8A49B` | Body copy, secondary text. | 8.0:1 |
@@ -45,6 +53,45 @@ structure comes from the pinned reference (rig.ai); the hue is Codart's own.
 Chosen in review over Acid `#D8FF3E` and Ultramarine `#4D5EFF`. Editing the four
 accent values re-themes the whole site including the canvas, which reads
 `--accent` at runtime and watches for changes.
+
+**Light theme** (`[data-theme="light"]`), contrast against its `--ink-950`
+`#FAF8F3`:
+
+| Token | Value | Ratio |
+|---|---|---|
+| `--bone` | `#1A1815` | 16.3:1 |
+| `--bone-dim` | `#55514A` | 7.3:1 |
+| `--bone-faint` | `#6E6960` | 5.1:1 |
+| `--ink-950 … --ink-500` | `#FAF8F3` → `#C2BAA8` | — |
+| `--accent` | `#FF5A1F` (fills only) | 2.9:1 — **cannot carry text** |
+| `--accent-text` | `#B8330A` | 5.5:1 |
+| `--accent-on` | `#0A0A0A` | unchanged — the orange button keeps dark text in both themes |
+| `--signal` | `#15803D` | darkened; the dark theme's green fails on paper |
+
+The accent split matters most here: `#FF5A1F` on paper is only 2.9:1, so fills
+and glyphs genuinely diverge. Anything with a letter in it uses `--accent-text`.
+
+### Theme mechanics
+
+`<html data-theme>` is the single source of truth, set by a blocking inline
+script in `<head>` (`src/lib/theme.ts`) before the body parses — so the first
+paint is already correct and there is no flash. Resolution order: an explicit
+saved choice in `localStorage`, then the OS preference, then dark.
+
+`ThemeToggle` subscribes to that attribute with `useSyncExternalStore` rather
+than holding its own copy, so there is no second decision to drift out of sync
+and no `setState` in an effect. It reports `"unknown"` on the server and renders
+a same-sized placeholder until hydration, because the server cannot know which
+theme a visitor will get.
+
+Two things follow from this that are easy to break:
+
+- The canvas cannot read CSS variables, so it samples `--accent` and `--bone`
+  and re-reads them on a `MutationObserver` watching `data-theme`. A new
+  canvas colour must be sampled the same way or it will be wrong in one theme.
+- The swap cross-fades because most elements carry `transition-colors`. Under
+  `prefers-reduced-motion` the global override makes it instant, which is
+  correct.
 
 **Colour strategy: restrained, with one committed region.** Neutrals plus a
 single accent everywhere, except the closing band above the footer where the
