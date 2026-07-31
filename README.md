@@ -47,13 +47,16 @@ By default it `POST`s JSON to `NEXT_PUBLIC_CONTACT_ENDPOINT`:
   "phone": "+91 98765 43210",
   "company": "Acme Logistics",
   "message": "…",
+  "consent": true,
   "source": "codart.in",
   "submittedAt": "2026-07-31T09:12:00.000Z"
 }
 ```
 
-`name`, `email` and `phone` are required; `company` and `message` are optional
-and omitted when blank. Phone validation is deliberately permissive — it only
+`name`, `email` and `phone` are required, as is `consent` (the checkbox above
+the submit button — it is sent as `true` so you have a record of permission
+alongside the enquiry). `company` and `message` are optional and omitted when
+blank. Phone validation is deliberately permissive — it only
 checks for 7–15 digits, because rejecting a real international number is worse
 than accepting a malformed one. The honeypot field is stripped before sending
 and never reaches the backend. A non-2xx response, a

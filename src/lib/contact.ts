@@ -23,6 +23,8 @@ export type EnquiryPayload = {
   phone: string;
   company?: string;
   message?: string;
+  /** Explicit permission to store the details and reply. Must be true. */
+  consent: boolean;
   /** Honeypot. Real users never fill this; a non-empty value is a bot. */
   _hp?: string;
 };
@@ -55,6 +57,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<SubmitResu
       phone: payload.phone.trim(),
       company: payload.company?.trim() || undefined,
       message: payload.message?.trim() || undefined,
+      // Sent explicitly so there is a record of consent alongside the enquiry.
+      consent: payload.consent === true,
       source: "codart.in",
       submittedAt: new Date().toISOString(),
     };
@@ -119,6 +123,10 @@ export function validate(payload: Partial<EnquiryPayload>): FieldErrors {
     errors.phone = "We need a phone number to reach you on.";
   } else if (!isPlausiblePhone(payload.phone)) {
     errors.phone = "Please include the full number, with country code.";
+  }
+
+  if (!payload.consent) {
+    errors.consent = "We need your permission before we can store these details.";
   }
 
   return errors;

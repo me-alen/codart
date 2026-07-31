@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { contact, site } from "@/content/site";
 import {
@@ -9,7 +10,7 @@ import {
   type FieldErrors,
 } from "@/lib/contact";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Honeypot, TextArea, TextField } from "@/components/ui/Field";
+import { Checkbox, Honeypot, TextArea, TextField } from "@/components/ui/Field";
 import { RevealText } from "@/components/ui/Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -20,6 +21,7 @@ const empty = {
   phone: "",
   company: "",
   message: "",
+  consent: false,
   _hp: "",
 };
 
@@ -249,6 +251,23 @@ export function Contact() {
                   value={values.message}
                   onChange={(v) => set("message", v)}
                 />
+
+                <Checkbox
+                  name="consent"
+                  checked={values.consent}
+                  onChange={(v) => set("consent", v)}
+                  error={errors.consent}
+                >
+                  I agree that Codart may store these details and contact me about
+                  this enquiry. See our{" "}
+                  <Link
+                    href="/privacy"
+                    className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                  >
+                    privacy policy
+                  </Link>
+                  .
+                </Checkbox>
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Button type="submit" disabled={status === "submitting"}>

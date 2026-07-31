@@ -104,6 +104,10 @@ export function TextArea({
   return (
     <div>
       <Label htmlFor={id}>{label}</Label>
+      {/* data-lenis-prevent: Lenis takes over the wheel for the whole page, so
+          without this a scroll gesture inside the textarea moves the page
+          instead of the text. overscroll-contain then stops the scroll from
+          chaining to the page once the textarea hits its top or bottom. */}
       <textarea
         id={id}
         name={name}
@@ -111,11 +115,73 @@ export function TextArea({
         rows={rows}
         required={required}
         placeholder={placeholder}
+        data-lenis-prevent
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onChange={(e) => onChange(e.target.value)}
-        className={`${control} resize-none ${error ? "border-accent" : ""}`}
+        className={`${control} resize-none overscroll-contain ${error ? "border-accent" : ""}`}
       />
+      <Error id={errorId} message={error} />
+    </div>
+  );
+}
+
+type CheckboxProps = {
+  name: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  children: ReactNode;
+  error?: string;
+};
+
+/**
+ * A real checkbox with `appearance-none` rather than a hidden input behind a
+ * fake box — it keeps native keyboard behaviour and the correct role, and only
+ * the painting is ours. The box is a small square with a 3px radius, echoing
+ * the square dot in the wordmark; the tick is a sibling SVG revealed by
+ * `peer-checked`, so it can be drawn in --accent-on over the accent fill.
+ */
+export function Checkbox({ name, checked, onChange, children, error }: CheckboxProps) {
+  const id = useId();
+  const errorId = `${id}-error`;
+
+  return (
+    <div>
+      <div className="flex items-start gap-3">
+        <span className="relative mt-0.5 flex shrink-0">
+          <input
+            id={id}
+            name={name}
+            type="checkbox"
+            checked={checked}
+            onChange={(e) => onChange(e.target.checked)}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
+            className="peer size-[18px] cursor-pointer appearance-none rounded-[3px] border border-ink-500 bg-transparent transition-colors duration-200 checked:border-accent checked:bg-accent hover:border-bone-faint checked:hover:border-accent"
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 12 12"
+            fill="none"
+            className="pointer-events-none absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-75 text-accent-on opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100"
+          >
+            <path
+              d="M2.5 6.2 4.8 8.5 9.5 3.8"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+
+        <label
+          htmlFor={id}
+          className="cursor-pointer text-sm leading-relaxed text-bone-dim"
+        >
+          {children}
+        </label>
+      </div>
       <Error id={errorId} message={error} />
     </div>
   );

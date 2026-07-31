@@ -167,6 +167,41 @@
     border-radius: 2px;
   }
 
+  /* Scrollbars.
+     Derived from --bone rather than hard-coded, so they follow the theme with
+     one definition. Quiet at rest, more present under the pointer — the bar is
+     wayfinding, not decoration, and should not compete with the page. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--bone) 18%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* The transparent border plus content-box clip is what makes the thumb read
+     as a slim inset pill rather than filling the full gutter. */
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--bone) 18%, transparent);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--bone) 38%, transparent);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
   /* The custom cursor replaces the native one only where it is actually drawn. */
   @media (hover: hover) and (pointer: fine) {
     body[data-cursor="on"],
@@ -176,7 +211,34 @@
   }
 }
 
+/* The cursor's resting pulse — a ring expanding out of the centre dot. Only
+   runs while the pointer has been still (see IDLE_DELAY in Cursor.tsx); any
+   movement flips data-idle back and the animation stops mid-flight. It stays at
+   zero opacity otherwise, so nothing shows while the pointer is moving. */
+@keyframes cursor-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.19);
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
 @layer components {
+  .cursor-pulse {
+    transform: translate(-50%, -50%) scale(0.19);
+    opacity: 0;
+  }
+
+  [data-idle="true"] .cursor-pulse {
+    animation: cursor-pulse 2.4s var(--ease-out-quart) infinite;
+  }
+
   /* The one kicker in the system — a measurement/identifier label, not a
      decorative eyebrow. Used where a value is being named, not on every section. */
   .kicker {

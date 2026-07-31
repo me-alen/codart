@@ -146,6 +146,7 @@ One orchestrated system, not scattered hover effects.
 | Velocity marquee | Capability ticker | Speed and skew driven by scroll velocity; reverses with scroll direction. |
 | Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. Deliberately small — see below. |
 | Custom cursor | Global | Bone dot plus lagging ring, `mix-blend-difference`, grows over interactive targets. Fine pointers only. |
+| Cursor rest pulse | Global | A ring expands out of the centre dot once the pointer has been still for `IDLE_DELAY` (1400ms). Any movement — including scrolling — cancels it instantly. |
 | Spotlight | Tech stack panels | Accent radial tint following the pointer via CSS custom properties — no React state per frame. |
 | Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
 
@@ -171,6 +172,21 @@ compete with it.
    the canvas, Lenis, the cursor, the marquee, and magnetics at the JS level
    (each hook returns early) *and* forces every start state to its final value in
    CSS. Content stays fully reachable.
+
+### Scrollbars
+
+Styled from `--bone` via `color-mix`, so one definition covers both themes: a
+slim inset pill at 18% opacity, 38% under the pointer, on a transparent track.
+`scrollbar-width`/`scrollbar-color` cover Firefox and modern Chrome; the
+`::-webkit-scrollbar` rules cover older WebKit.
+
+### Nested scrolling
+
+Lenis takes over the wheel for the whole page, so **any scrollable element
+nested in the page needs `data-lenis-prevent`** or a gesture inside it will
+scroll the page instead. The project-details textarea carries it, plus
+`overscroll-contain` so reaching its end does not chain to the page. Add both to
+any future scrollable panel.
 
 ## Components
 
