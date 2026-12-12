@@ -317,6 +317,86 @@ export const work = {
   ],
 } as const;
 
+/**
+ * Forward development. Claims here describe how we work and what we use, not
+ * measured results. Speed and cost figures stay out until we have measured them
+ * on our own projects.
+ */
+export const forward = {
+  title: "We build forward, with AI in every stage.",
+  lead: "AI does the heavy lifting in analysis, drafting and first-pass delivery, so our senior engineers spend their time on the decisions that matter. Nothing reaches production without a person who will be accountable for it.",
+  stages: [
+    {
+      n: "01",
+      verb: "Analyse",
+      note: "Facts before the kickoff",
+      body: "AI-assisted research across your existing code, data and documents, so discovery starts from what is actually there. Engineers check every finding before it shapes the scope.",
+    },
+    {
+      n: "02",
+      verb: "Formulate",
+      note: "Options, then a decision",
+      body: "We generate and compare architecture options quickly, then argue them out as a team. The decision is ours to make and ours to defend, and it is written down so you can read the reasoning too.",
+    },
+    {
+      n: "03",
+      verb: "Deliver",
+      note: "Reviewed, short cycles",
+      body: "Agents draft code, tests and documentation inside short build cycles. A senior engineer reviews every change before it merges, and working software is deployed to a real environment from the first cycle.",
+    },
+    {
+      n: "04",
+      verb: "Operate",
+      note: "Someone answers the page",
+      body: "AI helps triage alerts, summarise incidents and propose fixes. A person on our team still owns the outcome, and the engineer who answers the alert is the one who wrote the code.",
+    },
+  ],
+  trends: {
+    title: "Where software delivery is going",
+    items: [
+      {
+        value: "Agent teams",
+        title: "From single assistants to coordinated agents",
+        body: "Work is moving from one AI assistant at a time to groups of agents running tests, debugging and documentation for longer stretches. The engineer's job shifts toward directing that work and checking it.",
+      },
+      {
+        value: "Ongoing",
+        title: "Software sold as a service that keeps running",
+        body: "Clients increasingly buy delivery as an ongoing relationship rather than a one-off project. Whether a team can run what it ships after launch has become the real test, which is why we operate what we build.",
+      },
+      {
+        value: "Senior",
+        title: "Output from judgement, not headcount",
+        body: "Output now grows through automation and experienced judgement rather than by adding people. We stay small on purpose, so everyone on a project is senior and accountable for the result.",
+      },
+    ],
+  },
+  team: {
+    title: "An advancing team.",
+    body: "The tools change every few months, so our skills have to change with them. Our engineers keep current with agentic coding, evaluation and security practice, and bring what they learn back to every project.",
+    practices: [
+      "Agentic coding, used on client work every week",
+      "Evaluation and guardrails on every AI feature we ship",
+      "Security review built into each stage, not added at the end",
+      "Architecture chosen for maintainability, because we maintain it",
+    ],
+  },
+  principles: [
+    {
+      title: "Humans own every merge",
+      body: "AI can draft a change, but a senior engineer reads it, tests it and takes responsibility before it reaches your system.",
+    },
+    {
+      title: "Measured, not assumed",
+      body: "We adopt a tool when it works on our own projects, not when it is announced. Speed claims are tested on real work before we repeat them to clients.",
+    },
+    {
+      title: "You keep the keys",
+      body: "Code, infrastructure and accounts stay in your organisation. We tell you which AI tools touch your code and data, and we work within the rules you set.",
+    },
+  ],
+} as const;
+
 export const faq = {
   title: "Questions we get asked",
   items: [

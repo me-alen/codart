@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Approach } from "@/components/sections/Approach";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
+import { Forward } from "@/components/sections/Forward";
 import { Stack } from "@/components/sections/Stack";
 import { Work } from "@/components/sections/Work";
 import { Faq } from "@/components/sections/Faq";
@@ -30,7 +31,8 @@ export default function Home() {
         two actions beside it, and a framed preview of shipped projects with a
         quiet switcher rising past the fold.
 
-        ORDER: Hero, Commitments, Services, Work, Process, Stack, FAQ, Contact.
+        ORDER: Hero, Commitments, Services, Work, Process, Forward, Stack, FAQ,
+        Contact.
         See DESIGN.md.
       */}
       <Nav />
@@ -40,6 +42,7 @@ export default function Home() {
         <Services />
         <Work />
         <Process />
+        <Forward />
         <Stack />
         <Faq />
         <Contact />
