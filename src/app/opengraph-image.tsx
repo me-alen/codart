@@ -45,23 +45,19 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          {/* Same words as the hero headline, broken by hand: Satori does not balance text. */}
+          {/* The brand tagline, not the hero headline: the share card carries the brand. */}
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              fontSize: 84,
+              fontSize: 104,
               lineHeight: 1,
               letterSpacing: "-0.04em",
               color: "#F0EDE6",
               fontWeight: 600,
             }}
           >
-            <span>Custom software, built</span>
-            <span style={{ display: "flex" }}>
-              and run with
-              <span style={{ color: "#FF5A1F", marginLeft: 20 }}>agents.</span>
-            </span>
+            Engineering the
+            <span style={{ color: "#FF5A1F", marginLeft: 20 }}>Future.</span>
           </div>
           <div
             style={{

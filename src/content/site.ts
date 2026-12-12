@@ -25,7 +25,7 @@ export const site = {
     display: "Kochi, Kerala, India",
   },
   reach: "Remote-first · Serving clients worldwide",
-  tagline: "Custom software, built and run with agents.",
+  tagline: "Engineering the Future.",
   description:
     "Codart is a small senior team that designs, builds and operates custom software — web platforms, mobile apps, AI features and the infrastructure underneath them.",
 } as const;
