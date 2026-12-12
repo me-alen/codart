@@ -51,12 +51,12 @@ export function Process() {
               {process.steps.map((step, i) => (
                 <div key={step.n} className="flex items-center gap-4 py-2">
                   <span
-                    className={`block h-px transition-all duration-600 ease-[var(--ease-out-expo)] ${
-                      i === active ? "w-10 bg-accent" : "w-5 bg-ink-500"
+                    className={`block h-px w-10 origin-left transition-[transform,background-color] duration-600 ease-[var(--ease-out-expo)] ${
+                      i === active ? "scale-x-100 bg-accent" : "scale-x-50 bg-ink-500"
                     }`}
                   />
                   <span
-                    className={`font-mono text-xs tracking-[0.14em] uppercase transition-colors duration-400 ${
+                    className={`font-mono text-xs transition-colors duration-400 ${
                       i === active ? "text-bone" : "text-bone-faint"
                     }`}
                   >

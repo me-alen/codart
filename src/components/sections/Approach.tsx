@@ -34,7 +34,7 @@ export function Approach() {
                       aria-hidden="true"
                       className="mt-1.5 h-px w-8 shrink-0 bg-accent"
                     />
-                    <span className="text-xl font-medium tracking-[-0.025em] text-balance">
+                    <span className="text-xl font-medium text-balance">
                       {point.title}
                     </span>
                   </dt>

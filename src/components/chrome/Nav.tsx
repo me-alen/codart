@@ -11,7 +11,7 @@ function HomeLink({ className = "" }: { className?: string }) {
     <a
       href="#top"
       aria-label={`${site.name} — back to top`}
-      className={`text-[1.0625rem] font-semibold tracking-[-0.03em] transition-colors duration-300 hover:text-accent-text ${className}`}
+      className={`text-[1.0625rem] font-semibold transition-colors duration-300 hover:text-accent-text ${className}`}
     >
       <Wordmark />
     </a>
@@ -128,7 +128,7 @@ export function Nav() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: open ? `${140 + i * 60}ms` : "0ms" }}
-                className={`hairline-b py-5 text-3xl font-medium tracking-[-0.03em] transition-all duration-700 ease-[var(--ease-out-expo)] ${
+                className={`hairline-b py-5 text-3xl font-medium transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] ${
                   open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                 }`}
               >

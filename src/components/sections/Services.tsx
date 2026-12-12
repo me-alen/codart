@@ -49,8 +49,8 @@ export function Services() {
                     <span className="flex items-baseline gap-5">
                       <span
                         aria-hidden="true"
-                        className={`block h-px shrink-0 transition-all duration-500 ease-[var(--ease-out-expo)] ${
-                          isActive ? "w-12 bg-accent sm:w-16" : "w-4 bg-ink-500"
+                        className={`block h-px w-12 shrink-0 origin-left transition-[transform,background-color] duration-500 ease-[var(--ease-out-expo)] sm:w-16 ${
+                          isActive ? "scale-x-100 bg-accent" : "scale-x-[0.25] bg-ink-500"
                         }`}
                       />
                       <span
@@ -105,7 +105,7 @@ export function Services() {
                     key={item}
                     className="hairline-b flex items-center gap-3 py-3 text-sm text-bone"
                   >
-                    <span className="size-1 shrink-0 rounded-full bg-accent" />
+                    <span className="size-1 shrink-0 rounded-full bg-bone-faint" />
                     {item}
                   </li>
                 ))}

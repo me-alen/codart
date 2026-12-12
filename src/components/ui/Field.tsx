@@ -163,7 +163,7 @@ export function Checkbox({ name, checked, onChange, children, error }: CheckboxP
             aria-hidden="true"
             viewBox="0 0 12 12"
             fill="none"
-            className="pointer-events-none absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-75 text-accent-on opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100"
+            className="pointer-events-none absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 scale-75 text-accent-on opacity-0 transition-[transform,opacity] duration-200 peer-checked:scale-100 peer-checked:opacity-100"
           >
             <path
               d="M2.5 6.2 4.8 8.5 9.5 3.8"

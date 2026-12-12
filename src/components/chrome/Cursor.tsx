@@ -12,15 +12,7 @@ import { useReducedMotion } from "@/lib/hooks";
  * data-cursor attribute this component sets, so a browser that never runs the
  * effect keeps its normal cursor.
  */
-/**
- * How long the pointer must be still before it starts pulsing. Two seconds was
- * the first instinct, but most people move again before it fires; 1.4s reads as
- * "settled" without being twitchy.
- */
-const IDLE_DELAY = 1400;
-
 export function Cursor() {
-  const rootRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -29,10 +21,9 @@ export function Cursor() {
     if (reduced) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const root = rootRef.current;
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!root || !dot || !ring) return;
+    if (!dot || !ring) return;
 
     document.body.dataset.cursor = "on";
 
@@ -41,23 +32,10 @@ export function Cursor() {
     let scale = 1;
     let targetScale = 1;
     let raf = 0;
-    let idleTimer: ReturnType<typeof setTimeout>;
-
-    /* The pulse is CSS; this only decides when it is allowed to run. Any
-       movement cancels it immediately and restarts the countdown, so it never
-       animates under a moving pointer. */
-    const wake = () => {
-      if (root.dataset.idle === "true") root.dataset.idle = "false";
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => {
-        root.dataset.idle = "true";
-      }, IDLE_DELAY);
-    };
 
     const onMove = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      wake();
 
       // Grow over anything the visitor can actually act on.
       const interactive = (event.target as HTMLElement)?.closest?.(
@@ -67,7 +45,6 @@ export function Cursor() {
     };
 
     const onDown = () => {
-      wake();
       targetScale *= 0.75;
     };
     const onUp = () => (targetScale = targetScale < 1.5 ? 1 : 2.1);
@@ -87,18 +64,13 @@ export function Cursor() {
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
-    // Scrolling moves the pointer across the page even when the mouse is still.
-    window.addEventListener("scroll", wake, { passive: true });
     raf = requestAnimationFrame(tick);
-    wake();
 
     return () => {
       delete document.body.dataset.cursor;
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("scroll", wake);
-      clearTimeout(idleTimer);
       cancelAnimationFrame(raf);
     };
   }, [reduced]);
@@ -107,17 +79,12 @@ export function Cursor() {
 
   return (
     <div
-      ref={rootRef}
       aria-hidden="true"
-      data-idle="false"
       className="pointer-events-none fixed inset-0 z-[100] hidden mix-blend-difference [@media(hover:hover)_and_(pointer:fine)]:block"
     >
-      {/* Positioned exactly on the pointer. The dot and the pulse are centred
-          inside it, so the pulse expands from the dot rather than from a
-          corner — and neither needs its own position bookkeeping. */}
+      {/* The dot is positioned exactly on the pointer and centred on it. */}
       <div ref={dotRef} className="absolute top-0 left-0">
         <span className="block size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bone" />
-        <span className="cursor-pulse absolute top-0 left-0 size-8 rounded-full border border-bone" />
       </div>
 
       <div
