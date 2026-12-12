@@ -3,6 +3,39 @@
 Recorded from the shipped build, not from intentions. Where this document and
 the code disagree, the code is right and this file is stale.
 
+## Redesign direction (branch `redesign/editorial`)
+
+Settled with the user on 2026-12-12 and built on this branch. The sections below
+were updated to match.
+
+- **Product.** A small senior team that designs, builds and then runs custom
+  software for established companies.
+- **Character.** Exact, plain, unhurried.
+- **World.** A workshop at night: warm bone on near-black, one molten accent
+  (`#FF5A1F`, unchanged), hairline rules. Tokens in `globals.css` stay.
+- **Moment.** Real work is the hero. A large framed preview of shipped
+  projects (Terresta, Pour an Ocean, GreyNote) with a quiet switcher, rising
+  from the bottom of the first screen. Proof instead of decoration; the lattice
+  canvas is retired.
+- **Signature.** The live status dot, and mono labels that name a value.
+
+### Layout
+
+- Hero: a large left-aligned headline over the full width, the lead and two
+  actions beside it, then the work preview below running past the fold.
+- Order: Hero → Commitments (the three facts merged with Approach) → Services
+  → Work → Process → Stack → FAQ → Contact. The marquee is dropped; its items
+  repeat the service lists.
+- 12-column grid at `lg`, hairlines and whitespace instead of cards, one framed
+  object per screen at most.
+
+### Type and motion
+
+- Geist for display and body, Chivo Mono for labels that name a value.
+  Display up to 7rem on wide screens, weights 500–600, sentence case.
+- One entrance on load (fade and rise), word reveals on section titles, colour
+  and surface changes on hover. No loops except the live status dot.
+
 ## Direction contract
 
 The contract is carried in the emitted markup as an HTML comment at the top of
@@ -44,15 +77,14 @@ instead of bone, warm near-black instead of white — not a mechanical inversion
 | `--ink-700` | `#161616` | Footer wordmark, hover fills. |  |
 | `--ink-600` | `#232323` | Every hairline and border. |  |
 | `--ink-500` | `#333230` | Input underlines, inactive rules. |  |
-| `--accent` | `#FF5A1F` | Fills, strokes, canvas nodes, focus rings. | 6.4:1 |
+| `--accent` | `#FF5A1F` | Fills, strokes, focus rings. | 6.4:1 |
 | `--accent-text` | `#FF5A1F` | Accent glyphs on dark. | 6.4:1 |
 | `--accent-on` | `#0A0A0A` | Glyphs sitting on the accent. | 15.2:1 on accent |
 | `--accent-deep` | `#D8410F` | Hover for accent fills. |  |
 | `--signal` | `#22C55E` | Availability dot and form success **only**. Never decorative. | 8.6:1 |
 
 Chosen in review over Acid `#D8FF3E` and Ultramarine `#4D5EFF`. Editing the four
-accent values re-themes the whole site including the canvas, which reads
-`--accent` at runtime and watches for changes.
+accent values re-themes the whole site.
 
 **Light theme** (`[data-theme="light"]`), contrast against its `--ink-950`
 `#FAF8F3`:
@@ -84,11 +116,8 @@ and no `setState` in an effect. It reports `"unknown"` on the server and renders
 a same-sized placeholder until hydration, because the server cannot know which
 theme a visitor will get.
 
-Two things follow from this that are easy to break:
+One thing follows from this that is easy to break:
 
-- The canvas cannot read CSS variables, so it samples `--accent` and `--bone`
-  and re-reads them on a `MutationObserver` watching `data-theme`. A new
-  canvas colour must be sampled the same way or it will be wrong in one theme.
 - The swap cross-fades because most elements carry `transition-colors`. Under
   `prefers-reduced-motion` the global override makes it instant, which is
   correct.
@@ -111,12 +140,13 @@ Scale is fluid with no breakpoint jumps:
 
 | Token | Clamp | Line height | Tracking |
 |---|---|---|---|
-| `--text-display` | `clamp(2.75rem, 9vw, 6rem)` | 0.9 | −0.035em |
+| `--text-display` | `clamp(2.75rem, 9vw, 7rem)` | 0.9 | −0.035em |
 | `--text-title` | `clamp(2rem, 5.2vw, 3.75rem)` | 0.95 | −0.03em |
 | `--text-lead` | `clamp(1.125rem, 1.6vw, 1.5rem)` | 1.45 | −0.015em |
-| `.kicker` | `0.6875rem` | — | 0.18em, uppercase |
+| `.kicker` | `0.75rem` | — | none, sentence case |
 
-Body measure is capped by `.measure` (68ch). Display is capped at 6rem.
+Body measure is capped by `.measure` (68ch). Display is capped at 7rem.
+Negative tracking is only for text 24px and up.
 
 ### Layout
 
@@ -124,9 +154,12 @@ Body measure is capped by `.measure` (68ch). Display is capped at 6rem.
   inset in the system; every section uses it.
 - 12-column grid at `lg`, single column below. Sections pair a 4–5 column
   heading block against a 6–7 column content block, offset rather than centred.
-- Separation is by **hairline rule and whitespace**, never by card. There are no
-  boxed cards on the page; the one bordered grid (tech stack) is a single
-  bordered container split by 1px gaps, not four floating cards.
+- Separation is by **hairline rule and whitespace**, never by card. The framed
+  objects are the hero's work preview (a browser frame over real screenshots,
+  with a toggle-button switcher) and the tech stack, a single bordered
+  container split by 1px gaps.
+- Desktop nav links show from `xl` (1280px); below that the menu button opens
+  the overlay, because five links crowd the wordmark at 1024px.
 - Section rhythm: `py-24 sm:py-36`, with more space above a heading than below.
 
 ### Easing
@@ -140,14 +173,11 @@ One orchestrated system, not scattered hover effects.
 
 | Behaviour | Where | Notes |
 |---|---|---|
-| Vector-field canvas | Hero | Spring lattice; pointer displaces nodes and heats their links toward the accent. Neighbour-indexed links (linear, not O(n²)), DPR capped at 2, wider spacing under 640px, RAF paused by IntersectionObserver and on tab blur. |
+| Work preview | Hero | Screenshots cross-fade (opacity, 500ms) when a project is picked in the switcher. Only the first image preloads. |
 | Word-mask reveal | All headings | Per-word `overflow:hidden` slide-up on a 55ms stagger. |
 | Rise | Everything else | Opacity + 1.5rem translate on a per-block delay. |
-| Velocity marquee | Capability ticker | Speed and skew driven by scroll velocity; reverses with scroll direction. |
 | Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. Deliberately small — see below. |
 | Custom cursor | Global | Bone dot plus lagging ring, `mix-blend-difference`, grows over interactive targets. Fine pointers only. |
-| Cursor rest pulse | Global | A ring expands out of the centre dot once the pointer has been still for `IDLE_DELAY` (1400ms). Any movement — including scrolling — cancels it instantly. |
-| Spotlight | Tech stack panels | Accent radial tint following the pointer via CSS custom properties — no React state per frame. |
 | Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
 
 ### Removed on purpose
@@ -156,9 +186,11 @@ Buttons used to follow the cursor magnetically. That was cut, and should not com
 back without a reason: it is the most template-like interaction in this category,
 it moves the target away from where the visitor aimed (worst on the form's submit
 and near screen edges), and each instance held a window `pointermove` listener
-plus a RAF loop that never idled — seven of them across the page. The distinctive
-motion is the canvas, the marquee and the live brief; the buttons do not need to
-compete with it.
+plus a RAF loop that never idled — seven of them across the page.
+
+The redesign also retired the vector-field canvas, the velocity marquee, the
+cursor's idle pulse and the Spotlight wash on the stack panels: decoration that
+looped or glowed without explaining anything. Real work now carries the hero.
 
 ### The two rules that keep this safe
 
@@ -169,7 +201,7 @@ compete with it.
    The `useInView` hook must therefore initialise to `false` unconditionally;
    anything environment-dependent there breaks hydration.
 2. **`prefers-reduced-motion` is a real path, not a token gesture.** It disables
-   the canvas, Lenis, the cursor, the marquee, and magnetics at the JS level
+   Lenis and the cursor at the JS level
    (each hook returns early) *and* forces every start state to its final value in
    CSS. Content stays fully reachable.
 
@@ -191,7 +223,7 @@ any future scrollable panel.
 ## Components
 
 Primitives live in `src/components/ui`, page chrome in `chrome`, sections in
-`sections`, the canvas in `canvas`.
+`sections`.
 
 **Button variants are a closed set** (`solid`, `outline`, `onAccent`). Colours
 are never passed in through `className`: Tailwind orders utilities of the same
@@ -212,7 +244,8 @@ Targets WCAG 2.2 AA and currently meets it:
 - Accordion uses `aria-expanded`/`aria-controls` with `inert` on collapsed
   panels, animated by `grid-template-rows` so it neither snaps nor traps focus.
 - Focus ring is `--accent-text` at 2px with 3px offset, globally.
-- Canvas is `aria-hidden`; the marquee's duplicated track is `aria-hidden`.
+- The hero switcher uses toggle buttons with `aria-pressed`; screenshots that
+  are not showing are `aria-hidden`.
 - Skip link to `#main`.
 
 ## Brand assets

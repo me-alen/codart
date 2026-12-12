@@ -48,38 +48,6 @@ export function useInView<T extends HTMLElement>(rootMargin = "-12% 0px -12% 0px
   return { ref, inView };
 }
 
-/**
- * Scroll velocity in px/frame, smoothed. Drives the marquee's speed and skew.
- * Returns a ref rather than state so consumers can read it inside their own
- * RAF loop without re-rendering on every frame.
- */
-export function useScrollVelocity() {
-  const velocity = useRef(0);
-  const direction = useRef<1 | -1>(1);
-
-  useEffect(() => {
-    let last = window.scrollY;
-    let raf = 0;
-
-    const tick = () => {
-      const current = window.scrollY;
-      const delta = current - last;
-      last = current;
-
-      if (delta !== 0) direction.current = delta > 0 ? 1 : -1;
-      // Ease toward the new delta so a single jumpy frame cannot spike it.
-      velocity.current += (Math.abs(delta) - velocity.current) * 0.12;
-
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return { velocity, direction };
-}
-
 /*
  * There was a useMagnetic hook here that pulled buttons toward the cursor.
  * It was removed deliberately: it is the most template-like interaction in this

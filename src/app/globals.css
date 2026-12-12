@@ -98,9 +98,9 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-chivo-mono), ui-monospace, monospace;
 
-  /* Display scale — capped at 6rem per the craft floor, fluid with no
+  /* Display scale — capped at 7rem for the wide hero headline, fluid with no
      breakpoint jumps. */
-  --text-display: clamp(2.75rem, 9vw, 6rem);
+  --text-display: clamp(2.75rem, 9vw, 7rem);
   --text-display--line-height: 0.9;
   --text-display--letter-spacing: -0.035em;
 
@@ -293,7 +293,7 @@
   }
 }
 
-/* Real reduced-motion path: the canvas, smooth scroll, marquee and every
+/* Real reduced-motion path: smooth scroll, the cursor and every
    transform are switched off and all content resolves to its final state. */
 @media (prefers-reduced-motion: reduce) {
   html:not(.lenis),
