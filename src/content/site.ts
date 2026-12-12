@@ -33,6 +33,7 @@ export const site = {
 export const nav = {
   links: [
     { label: "What we do", href: "#services" },
+    { label: "Work", href: "#work" },
     { label: "How we work", href: "#process" },
     { label: "Stack", href: "#stack" },
     { label: "Questions", href: "#faq" },
@@ -48,38 +49,30 @@ export const hero = {
   lead: "We design, build and operate software for companies that need it to actually work. Web platforms, mobile apps, AI features, and the infrastructure underneath them.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See what we do", href: "#services" },
-  /** Three facts, each verifiable — not metrics. */
-  facts: [
-    { value: "Senior", label: "Only. Founders write the code." },
-    { value: "Weeks", label: "To production, not quarters." },
-    { value: "Ongoing", label: "We operate what we ship." },
-  ],
+  /** Projects shown in the hero preview, by name from `work`. Each needs an image. */
+  showcase: ["Terresta", "Pour an Ocean", "GreyNote"],
 } as const;
-
-export const marquee = [
-  "Web platforms",
-  "Mobile apps",
-  "AI integration",
-  "Cloud & DevOps",
-  "Legacy rebuilds",
-  "Internal tools",
-  "API design",
-  "Maintenance retainers",
-] as const;
 
 export const approach = {
   title: "We stay on what we build.",
   body: "Software is not finished when it ships — that is when it starts meeting reality. We keep running the systems we build, and knowing we will be the ones maintaining them changes how we design them in the first place. Three commitments follow from that, and they shape every project we take on.",
+  /** Each commitment leads with the one-word fact it proves — verifiable, not a metric. */
   points: [
     {
+      value: "Senior",
+      note: "Founders write the code",
       title: "You talk to us, and we write the code",
       body: "We are a small senior team, and the founders are hands-on in the codebase. The people who scope your project are the people who build it, so nothing is lost in translation and the estimate comes from whoever has to honour it.",
     },
     {
+      value: "Ongoing",
+      note: "We operate what we ship",
       title: "We build it, then we run it",
       body: "An engagement does not end at handover. We monitor, maintain and keep improving what we ship. Knowing we will be the ones woken up by an alert at 3am changes what we are willing to put into production in the first place.",
     },
     {
+      value: "Weeks",
+      note: "To production, not quarters",
       title: "We get something real into production early",
       body: "You should be using a working piece of your own software within weeks. Not a prototype, not a slide — a deployed thing that does one useful job. Everything after that is an argument with reality rather than with a specification.",
     },

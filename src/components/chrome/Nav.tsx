@@ -56,7 +56,7 @@ export function Nav() {
         <div className="gutter flex h-16 items-center justify-between sm:h-20">
           <HomeLink />
 
-          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-9 xl:flex">
             {nav.links.map((link) => (
               <a
                 key={link.href}
@@ -92,7 +92,7 @@ export function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="relative z-50 flex size-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+              className="relative z-50 flex size-10 flex-col items-center justify-center gap-1.5 xl:hidden"
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span
@@ -116,7 +116,7 @@ export function Nav() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 z-40 bg-ink-950 transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:hidden ${
+        className={`fixed inset-0 z-40 bg-ink-950 transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] xl:hidden ${
           open ? "[clip-path:inset(0_0_0%_0)]" : "[clip-path:inset(0_0_100%_0)]"
         }`}
       >

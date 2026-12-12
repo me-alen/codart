@@ -19,7 +19,7 @@ npm install && npm run dev
 | File | What lives there |
 |---|---|
 | `src/content/site.ts` | **Every string on the site.** Copy, services, process, FAQ, form options, and the project list. Edit here, not in components. |
-| `src/app/globals.css` | Every design token, for both themes. Changing the four `--accent` values re-themes the whole site, canvas included. |
+| `src/app/globals.css` | Every design token, for both themes. Changing the four `--accent` values re-themes the whole site. |
 | `src/lib/contact.ts` | The contact form's only connection to the outside world. |
 
 ## Themes
@@ -31,7 +31,6 @@ and falls back to dark.
 
 Everything resolves through the CSS variables in `globals.css`. **Do not
 hard-code a colour in a component** — it will be wrong in one of the two themes.
-The canvas is the one exception and it samples the variables at runtime.
 
 ## Wiring up the contact form
 

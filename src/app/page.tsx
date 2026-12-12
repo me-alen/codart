@@ -1,7 +1,6 @@
 import { Nav } from "@/components/chrome/Nav";
 import { Footer } from "@/components/chrome/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
 import { Approach } from "@/components/sections/Approach";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
@@ -16,39 +15,32 @@ export default function Home() {
       {/*
         DIRECTION CONTRACT — codart.in landing page (Persuade)
 
-        THESIS: A software company's site should be evidence, not a brochure. It
-        refuses the agency-template arrangement — stock hero, three feature
-        cards, logo wall, testimonials — and replaces the missing proof with a
-        surface that is itself demonstrably well built.
+        THESIS: A software company's site should be evidence, not a brochure.
+        Real shipped work carries the first screen instead of decoration.
 
-        OWN-WORLD: Warm bone (#F0EDE6) on five layered near-blacks, one hot
+        OWN-WORLD: Warm bone (#F0EDE6) on layered near-blacks, one molten
         accent, one signal green. Geist for the display scale, Chivo Mono only
-        where a label names a value or duration. Hairline rules and full-bleed
-        index rows instead of cards; the accent owns one whole region (the
-        closing band) rather than being scattered.
+        where a label names a value. Hairline rules instead of cards; one framed
+        object per screen at most.
 
-        STORY: The visitor learns Codart builds and *operates* software, sees the
-        method in specifics rather than adjectives, and leaves an enquiry — or
-        the email address, which is never more than a screen away.
+        STORY: The visitor sees real work, learns Codart builds and *operates*
+        software, reads the method in specifics, and leaves an enquiry.
 
-        FIRST VIEWPORT: An interactive lattice the cursor deforms, "Engineering
-        the Future." at display scale with Future. in accent, a concrete lead
-        line explaining the offer, two CTAs with the primary first, and three
-        verifiable facts pinned to the fold.
+        FIRST VIEWPORT: "Engineering the Future." at display scale, the lead and
+        two actions beside it, and a framed preview of shipped projects with a
+        quiet switcher rising past the fold.
 
-        FORM: Editorial index. Brief-pinned world (rig.ai's colour discipline,
-        canvas interactivity) — direction fixed by the user's approved plan
-        rather than dealt, so no concept seed was rolled.
+        ORDER: Hero, Commitments, Services, Work, Process, Stack, FAQ, Contact.
+        See DESIGN.md.
       */}
       <Nav />
       <main id="main">
         <Hero />
-        <Marquee />
         <Approach />
         <Services />
+        <Work />
         <Process />
         <Stack />
-        <Work />
         <Faq />
         <Contact />
       </main>
