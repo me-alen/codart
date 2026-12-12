@@ -98,9 +98,10 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-chivo-mono), ui-monospace, monospace;
 
-  /* Display scale — capped at 7rem for the wide hero headline, fluid with no
-     breakpoint jumps. */
-  --text-display: clamp(2.75rem, 9vw, 7rem);
+  /* Display scale — capped at 5.5rem (88px): the headline now carries the
+     offer, so it is longer, and A1's agency heroes top out around 81px (p75).
+     Fluid with no breakpoint jumps. */
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
   --text-display--line-height: 0.9;
   --text-display--letter-spacing: -0.035em;
 

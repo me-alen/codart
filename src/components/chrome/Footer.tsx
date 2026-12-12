@@ -12,14 +12,14 @@ export function Footer() {
           <p className="kicker">Get in touch</p>
           <a
             href={`mailto:${site.email}`}
-            className="mt-4 block text-2xl font-medium tracking-[-0.03em] transition-colors duration-300 hover:text-accent-text sm:text-3xl"
+            className="mt-4 block py-1.5 text-2xl font-medium tracking-[-0.03em] transition-colors duration-300 hover:text-accent-text sm:text-3xl"
           >
             {site.email}
           </a>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
             <a
               href={`tel:${site.phone}`}
-              className="text-bone-dim transition-colors hover:text-bone"
+              className="py-3 text-bone-dim transition-colors hover:text-bone"
             >
               {site.phoneDisplay}
             </a>
@@ -30,7 +30,7 @@ export function Footer() {
               href={`https://wa.me/${site.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-bone-dim transition-colors hover:text-bone"
+              className="py-3 text-bone-dim transition-colors hover:text-bone"
             >
               WhatsApp
               <span className="sr-only"> (opens in a new tab)</span>
@@ -46,12 +46,12 @@ export function Footer() {
 
         <nav aria-label="Footer" className="flex gap-10 sm:gap-14">
           {footer.socials.length > 0 ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col">
               {footer.socials.map((social) => (
                 <li key={social.href}>
                   <a
                     href={social.href}
-                    className="text-sm text-bone-dim transition-colors hover:text-bone"
+                    className="inline-flex min-h-11 items-center text-sm text-bone-dim transition-colors hover:text-bone"
                   >
                     {social.label}
                   </a>
@@ -60,12 +60,12 @@ export function Footer() {
             </ul>
           ) : null}
 
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col">
             {footer.legal.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-bone-dim transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center text-sm text-bone-dim transition-colors hover:text-bone"
                 >
                   {item.label}
                 </Link>

@@ -26,7 +26,7 @@ were updated to match.
 ### Layout
 
 - Hero: a large left-aligned headline over the full width, the lead and two
-  actions beside it, then the work preview below running past the fold.
+  actions directly under it, then the work preview below running past the fold.
 - Order: Hero → Agentic delivery (Forward) → Commitments → Services → Work →
   Process → Stack → FAQ → Contact. Agentic delivery is the marketing lead, so it
   sits directly under the hero and first in the nav.
@@ -39,7 +39,7 @@ were updated to match.
 ### Type and motion
 
 - Geist for display and body, Chivo Mono for labels that name a value.
-  Display up to 7rem on wide screens, weights 500–600, sentence case.
+  Display up to 5.5rem on wide screens, weights 500–600, sentence case.
 - One entrance on load (fade and rise), word reveals on section titles, colour
   and surface changes on hover. No loops except the live status dot and the
   workflow demo, which cycles only while in view.
@@ -148,12 +148,12 @@ Scale is fluid with no breakpoint jumps:
 
 | Token | Clamp | Line height | Tracking |
 |---|---|---|---|
-| `--text-display` | `clamp(2.75rem, 9vw, 7rem)` | 0.9 | −0.035em |
+| `--text-display` | `clamp(2.75rem, 7vw, 5.5rem)` | 0.9 | −0.035em |
 | `--text-title` | `clamp(2rem, 5.2vw, 3.75rem)` | 0.95 | −0.03em |
 | `--text-lead` | `clamp(1.125rem, 1.6vw, 1.5rem)` | 1.45 | −0.015em |
 | `.kicker` | `0.75rem` | — | none, sentence case |
 
-Body measure is capped by `.measure` (68ch). Display is capped at 7rem.
+Body measure is capped by `.measure` (68ch). Display is capped at 5.5rem.
 Negative tracking is only for text 24px and up.
 
 ### Layout

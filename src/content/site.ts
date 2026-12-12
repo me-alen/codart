@@ -25,7 +25,7 @@ export const site = {
     display: "Kochi, Kerala, India",
   },
   reach: "Remote-first · Serving clients worldwide",
-  tagline: "Engineering the Future.",
+  tagline: "Custom software, built and run with agents.",
   description:
     "Codart is a small senior team that designs, builds and operates custom software — web platforms, mobile apps, AI features and the infrastructure underneath them.",
 } as const;
@@ -44,10 +44,10 @@ export const nav = {
 } as const;
 
 export const hero = {
-  /** Split so "Future." can carry the accent without a gradient. */
-  headline: ["Engineering", "the"],
-  headlineAccent: "Future.",
-  lead: "We design, build and run software with AI agentic workflows, from analysis to delivery.",
+  /** The offer itself, split so the last word can carry the accent without a gradient. */
+  headline: ["Custom", "software,", "built", "and", "run", "with"],
+  headlineAccent: "agents.",
+  lead: "A small senior team for established companies. Agents do the groundwork from analysis to delivery; we make the decisions and keep it running.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See what we do", href: "#services" },
   /** Projects shown in the hero preview, by name from `work`. Each needs an image. */
@@ -76,6 +76,12 @@ export const approach = {
       note: "To production, not quarters",
       title: "We get something real into production early",
       body: "Within weeks you are using a deployed piece of your own software that does one useful job. Not a prototype, not a slide.",
+    },
+    {
+      value: "Yours",
+      note: "Code, infrastructure, accounts",
+      title: "You keep the keys",
+      body: "Your code, infrastructure and accounts sit in your organisation from day one, under your data rules.",
     },
   ],
 } as const;
@@ -326,42 +332,46 @@ export const work = {
 export const forward = {
   title: "We build forward, with AI in every stage.",
   lead: "Agents do the heavy lifting. Senior engineers make the calls and own every merge.",
-  /** Logs for the workflow demo are illustrative, not records of a real project. */
+  /**
+   * Logs for the workflow demo are illustrative, not records of a real project.
+   * Stages share their names with `process` so the demo and the process are one
+   * story. Each line names a concrete target and, where there is one, a result.
+   */
   stages: [
     {
       n: "01",
-      verb: "Analyse",
+      verb: "Discover",
       note: "Facts before the kickoff",
       task: "Why do order exports time out?",
       log: [
-        { who: "agent", text: "Reading repository, schema and support tickets" },
-        { who: "agent", text: "Mapped 4 services and 2 external APIs" },
-        { who: "agent", text: "Flagged: orders table has no index on customer_id" },
-        { who: "engineer", text: "Findings checked. Scope drafted" },
+        { who: "agent", text: "read src/api/orders/*, schema.prisma", result: "4 services, 2 external APIs" },
+        { who: "agent", text: "search support tickets: export", result: "38 tickets, all over 10k rows" },
+        { who: "agent", text: "flag orders.customer_id has no index", result: "full scan per export" },
+        { who: "engineer", text: "approve scope.md", result: "estimate sent" },
       ],
     },
     {
       n: "02",
-      verb: "Formulate",
-      note: "Options, then a decision",
+      verb: "Architect",
+      note: "Decided before code",
       task: "Run exports in the background",
       log: [
-        { who: "agent", text: "Drafted 3 architecture options" },
-        { who: "agent", text: "Compared cost, risk and migration effort" },
-        { who: "engineer", text: "Chose option B: Postgres with a queue worker" },
-        { who: "engineer", text: "Decision written down with its reasons" },
+        { who: "agent", text: "draft adr/014-export-queue.md", result: "3 options" },
+        { who: "agent", text: "compare cost, risk, migration", result: "B lowest risk" },
+        { who: "engineer", text: "choose B: Postgres + queue worker" },
+        { who: "engineer", text: "merge adr/014", result: "reasons on record" },
       ],
     },
     {
       n: "03",
-      verb: "Deliver",
+      verb: "Build",
       note: "Reviewed, short cycles",
       task: "Ship CSV export on the orders dashboard",
       log: [
-        { who: "agent", text: "Implemented the order export endpoint" },
-        { who: "agent", text: "Wrote tests. All passing" },
-        { who: "agent", text: "Opened a pull request" },
-        { who: "engineer", text: "Reviewed, merged, deployed to staging" },
+        { who: "agent", text: "edit api/exports.ts, worker/export.ts", result: "+184 −37" },
+        { who: "agent", text: "run tests", result: "41 passed" },
+        { who: "agent", text: "open PR #214" },
+        { who: "engineer", text: "review, merge, deploy", result: "staging" },
       ],
     },
     {
@@ -370,35 +380,12 @@ export const forward = {
       note: "Someone answers the page",
       task: "Checkout slowed after the last release",
       log: [
-        { who: "monitor", text: "Checkout latency above threshold" },
-        { who: "agent", text: "Traced to an N+1 query. Fix proposed" },
-        { who: "engineer", text: "Fix approved and deployed" },
-        { who: "monitor", text: "Alert resolved" },
+        { who: "monitor", text: "alert: checkout p95 2.4s", result: "threshold 1.2s" },
+        { who: "agent", text: "trace GET /checkout", result: "N+1 on order_items" },
+        { who: "engineer", text: "approve fix PR #219", result: "deployed" },
+        { who: "monitor", text: "checkout p95 0.9s", result: "resolved" },
       ],
     },
-  ],
-  trends: {
-    title: "Where software delivery is going",
-    items: [
-      { value: "Agent teams", title: "Coordinated agents replace the single assistant" },
-      { value: "Ongoing", title: "Software bought as a service that keeps running" },
-      { value: "Senior", title: "Output from judgement, not headcount" },
-    ],
-  },
-  team: {
-    title: "An advancing team.",
-    body: "Tools change every few months, so we keep learning and bring what works back to client projects.",
-    practices: [
-      "Agentic coding on client work every week",
-      "Evaluation and guardrails on every AI feature",
-      "Security review at each stage",
-      "Architecture chosen for maintainability",
-    ],
-  },
-  principles: [
-    { title: "Humans own every merge", body: "AI drafts; a senior engineer reviews, tests and answers for it." },
-    { title: "Measured, not assumed", body: "We adopt tools that prove themselves on our own projects." },
-    { title: "You keep the keys", body: "Your code, infrastructure and accounts stay yours, under your data rules." },
   ],
 } as const;
 

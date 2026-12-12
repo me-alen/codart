@@ -31,7 +31,7 @@ export function MachineView() {
   }, [machine]);
 
   const option = (active: boolean) =>
-    `rounded-full px-3.5 py-1.5 transition-colors duration-300 ${
+    `min-h-11 rounded-full px-4 sm:min-h-0 sm:px-3.5 sm:py-1.5 transition-colors duration-300 ${
       active ? "bg-bone text-ink-950" : "text-bone-faint hover:text-bone"
     }`;
 
@@ -40,7 +40,7 @@ export function MachineView() {
       <div
         role="group"
         aria-label="View this page as"
-        className="fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 rounded-full border border-ink-600 bg-ink-900/90 p-1 font-mono text-xs backdrop-blur-md"
+        className="z-[70] mx-auto my-6 flex w-fit rounded-full sm:fixed sm:bottom-5 sm:left-1/2 sm:my-0 sm:-translate-x-1/2 border border-ink-600 bg-ink-900/90 p-1 font-mono text-xs backdrop-blur-md"
       >
         <button type="button" aria-pressed={!machine} onClick={() => setMachine(false)} className={option(!machine)}>
           Human

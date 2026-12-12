@@ -28,8 +28,8 @@ export default function Home() {
         STORY: The visitor sees real work, learns Codart builds and *operates*
         software, reads the method in specifics, and leaves an enquiry.
 
-        FIRST VIEWPORT: "Engineering the Future." at display scale, the lead and
-        two actions beside it, and a framed preview of shipped projects with a
+        FIRST VIEWPORT: "Custom software, built and run with agents." at display
+        scale, the lead with two actions directly under it, and a framed preview of shipped projects with a
         quiet switcher rising past the fold.
 
         ORDER: Hero, Forward (AI agentic delivery), Commitments, Services, Work,

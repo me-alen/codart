@@ -51,7 +51,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   }, []);
 
   if (theme === "unknown") {
-    return <div aria-hidden="true" className={`size-9 ${className}`} />;
+    return <div aria-hidden="true" className={`size-11 ${className}`} />;
   }
 
   const goingTo = theme === "light" ? "dark" : "light";
@@ -62,7 +62,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={`Switch to ${goingTo} theme`}
       title={`Switch to ${goingTo} theme`}
-      className={`flex size-9 shrink-0 items-center justify-center rounded-full border border-ink-600 text-bone-dim transition-colors duration-300 hover:border-ink-500 hover:text-bone ${className}`}
+      className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-ink-600 text-bone-dim transition-colors duration-300 hover:border-ink-500 hover:text-bone ${className}`}
     >
       {theme === "light" ? (
         // Moon — the theme it will switch to.

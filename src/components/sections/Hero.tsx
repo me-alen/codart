@@ -37,14 +37,12 @@ export function Hero() {
           />
         </h1>
 
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <Rise delay={220} className="lg:col-span-6">
+        {/* Actions sit directly under the lead, so the claim and the next step read as one. */}
+        <div className="mt-10 lg:mt-12">
+          <Rise delay={220}>
             <p className="text-lead max-w-[52ch] text-bone-dim text-pretty">{hero.lead}</p>
           </Rise>
-          <Rise
-            delay={340}
-            className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end"
-          >
+          <Rise delay={340} className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={hero.primary.href}>{hero.primary.label}</ButtonLink>
             <ButtonLink href={hero.secondary.href} variant="outline" withArrow={false}>
               {hero.secondary.label}
@@ -66,7 +64,7 @@ export function Hero() {
                     type="button"
                     aria-pressed={i === active}
                     onClick={() => setActive(i)}
-                    className={`shrink-0 border-b pb-2 text-left text-sm transition-colors duration-300 ${
+                    className={`min-h-11 shrink-0 border-b pb-2 text-left text-sm transition-colors duration-300 ${
                       i === active
                         ? "border-accent text-bone"
                         : "border-transparent text-bone-faint hover:text-bone-dim"

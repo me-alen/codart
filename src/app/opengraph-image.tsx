@@ -45,18 +45,23 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
+          {/* Same words as the hero headline, broken by hand: Satori does not balance text. */}
           <div
             style={{
               display: "flex",
-              fontSize: 104,
+              flexDirection: "column",
+              fontSize: 84,
               lineHeight: 1,
               letterSpacing: "-0.04em",
               color: "#F0EDE6",
               fontWeight: 600,
             }}
           >
-            Engineering the
-            <span style={{ color: "#FF5A1F", marginLeft: 20 }}>Future.</span>
+            <span>Custom software, built</span>
+            <span style={{ display: "flex" }}>
+              and run with
+              <span style={{ color: "#FF5A1F", marginLeft: 20 }}>agents.</span>
+            </span>
           </div>
           <div
             style={{
@@ -68,8 +73,8 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            We design, build and operate software for companies that need it to
-            actually work.
+            A small senior team for established companies. Agents do the
+            groundwork; we make the decisions and keep it running.
           </div>
         </div>
 

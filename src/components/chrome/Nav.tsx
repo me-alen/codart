@@ -113,7 +113,7 @@ export function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="relative z-50 flex size-10 flex-col items-center justify-center gap-1.5 xl:hidden"
+              className="relative z-50 flex size-11 flex-col items-center justify-center gap-1.5 xl:hidden"
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span
@@ -161,7 +161,7 @@ export function Nav() {
           <div className="flex flex-col gap-6">
             <a
               href={`mailto:${site.email}`}
-              className="text-lg text-bone-dim transition-colors hover:text-accent-text"
+              className="py-2 text-lg text-bone-dim transition-colors hover:text-accent-text"
             >
               {site.email}
             </a>

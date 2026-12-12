@@ -33,14 +33,10 @@ export function buildLlmsTxt(): string {
   push(`## ${forward.title}`, "", forward.lead, "");
   for (const stage of forward.stages) {
     push(`### ${stage.n} ${stage.verb}: ${stage.note}`, `Example task: ${stage.task}`);
-    for (const line of stage.log) push(`- ${line.who}: ${line.text}`);
+    for (const line of stage.log)
+      push(`- ${line.who}: ${line.text}${"result" in line ? ` → ${line.result}` : ""}`);
     push("");
   }
-  push("Principles:");
-  for (const p of forward.principles) push(`- ${p.title}: ${p.body}`);
-  push("", `${forward.team.title} ${forward.team.body}`);
-  for (const practice of forward.team.practices) push(`- ${practice}`);
-  push("");
 
   push(`## Commitments`, "", approach.body, "");
   for (const point of approach.points) push(`- ${point.title}: ${point.body}`);

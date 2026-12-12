@@ -137,6 +137,9 @@ export function AgentFlow() {
               <span className={`w-18 shrink-0 sm:w-20 ${whoClass[line.who]}`}>{line.who}</span>
               <span className={line.who === "engineer" ? "text-bone" : "text-bone-dim"}>
                 {line.text}
+                {"result" in line ? (
+                  <span className="text-bone-faint"> → {line.result}</span>
+                ) : null}
               </span>
             </li>
           ))}
