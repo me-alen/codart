@@ -49,10 +49,8 @@ export function useInView<T extends HTMLElement>(rootMargin = "-12% 0px -12% 0px
 }
 
 /*
- * There was a useMagnetic hook here that pulled buttons toward the cursor.
- * It was removed deliberately: it is the most template-like interaction in this
- * category, it moves the target away from where the visitor aimed, and every
- * instance held a window pointermove listener plus a RAF loop that never idled
- * (seven of them across the page). The buttons keep their colour transition and
- * the arrow that steps forward on hover, which is enough.
+ * The magnetic pull lives in ui/Button.tsx as element-local pointer handlers,
+ * not a hook. The old useMagnetic held a window pointermove listener plus a RAF
+ * loop per button; the current version only runs while the pointer is over the
+ * solid button and lets a CSS transition do the easing.
  */

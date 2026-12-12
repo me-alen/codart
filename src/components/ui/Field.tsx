@@ -157,7 +157,7 @@ export function Checkbox({ name, checked, onChange, children, error }: CheckboxP
             onChange={(e) => onChange(e.target.checked)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
-            className="peer size-[18px] cursor-pointer appearance-none rounded-[3px] border border-ink-500 bg-transparent transition-colors duration-200 checked:border-accent checked:bg-accent hover:border-bone-faint checked:hover:border-accent"
+            className="peer size-[18px] appearance-none rounded-[3px] border border-ink-500 bg-transparent transition-colors duration-200 checked:border-accent checked:bg-accent hover:border-bone-faint checked:hover:border-accent"
           />
           <svg
             aria-hidden="true"
@@ -177,7 +177,7 @@ export function Checkbox({ name, checked, onChange, children, error }: CheckboxP
 
         <label
           htmlFor={id}
-          className="cursor-pointer text-sm leading-relaxed text-bone-dim"
+          className="text-sm leading-relaxed text-bone-dim"
         >
           {children}
         </label>

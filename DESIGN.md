@@ -23,9 +23,12 @@ were updated to match.
 
 - Hero: a large left-aligned headline over the full width, the lead and two
   actions beside it, then the work preview below running past the fold.
-- Order: Hero → Commitments (the three facts merged with Approach) → Services
-  → Work → Process → Stack → FAQ → Contact. The marquee is dropped; its items
-  repeat the service lists.
+- Order: Hero → Agentic delivery (Forward) → Commitments → Services → Work →
+  Process → Stack → FAQ → Contact. Agentic delivery is the marketing lead, so it
+  sits directly under the hero and first in the nav.
+- Copy budget: about 1,000 words of prose across the page. Bodies are one or two
+  sentences; anything longer is shown (the workflow demo) or tucked behind an
+  interaction (services expand on tap).
 - 12-column grid at `lg`, hairlines and whitespace instead of cards, one framed
   object per screen at most.
 
@@ -34,7 +37,8 @@ were updated to match.
 - Geist for display and body, Chivo Mono for labels that name a value.
   Display up to 7rem on wide screens, weights 500–600, sentence case.
 - One entrance on load (fade and rise), word reveals on section titles, colour
-  and surface changes on hover. No loops except the live status dot.
+  and surface changes on hover. No loops except the live status dot and the
+  workflow demo, which cycles only while in view.
 
 ## Direction contract
 
@@ -156,10 +160,10 @@ Negative tracking is only for text 24px and up.
   heading block against a 6–7 column content block, offset rather than centred.
 - Separation is by **hairline rule and whitespace**, never by card. The framed
   objects are the hero's work preview (a browser frame over real screenshots,
-  with a toggle-button switcher) and the tech stack, a single bordered
-  container split by 1px gaps.
+  with a toggle-button switcher), the agentic workflow log panel, and the tech
+  stack, a single bordered container split by 1px gaps.
 - Desktop nav links show from `xl` (1280px); below that the menu button opens
-  the overlay, because five links crowd the wordmark at 1024px.
+  the overlay, because six links crowd the wordmark at 1024px.
 - Section rhythm: `py-24 sm:py-36`, with more space above a heading than below.
 
 ### Easing
@@ -176,17 +180,20 @@ One orchestrated system, not scattered hover effects.
 | Work preview | Hero | Screenshots cross-fade (opacity, 500ms) when a project is picked in the switcher. Only the first image preloads. |
 | Word-mask reveal | All headings | Per-word `overflow:hidden` slide-up on a 55ms stagger. |
 | Rise | Everything else | Opacity + 1.5rem translate on a per-block delay. |
-| Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. Deliberately small — see below. |
-| Custom cursor | Global | Bone dot plus lagging ring, `mix-blend-difference`, grows over interactive targets. Fine pointers only. |
+| Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. |
+| Magnetic pull | Solid buttons | Up to ~10px toward a mouse pointer. Element-local pointer handlers writing CSS variables; the transition eases it. No window listener, no RAF loop. |
+| Agentic workflow demo | Forward | Tabs for the four stages; each stage's log types out line by line (650ms) and ends on the engineer's call. Cycles stages only while in view, pauses on hover, stops once a visitor picks a stage. Logs are labelled "Illustration". |
+| Services expand | Services, below `lg` | The tapped row opens its detail with a `grid-template-rows` transition; desktop keeps the hover index and side panel. |
+| Work tilt | Work thumbnails | Up to 5° toward a mouse pointer, element-local. |
+| Reading progress | Header | A 1px accent line along the header's bottom edge, scaled to scroll position. Written straight to the element, never through React state. |
+| Process rail | Process | Completed stages stay lit, so the rail fills as you scroll. |
+| Cursor | Global | The native arrow and pointing hand, recoloured to the accent with a dark outline (SVG `cursor` values). Fine pointers only; keyword fallbacks. |
 | Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
 
 ### Removed on purpose
 
-Buttons used to follow the cursor magnetically. That was cut, and should not come
-back without a reason: it is the most template-like interaction in this category,
-it moves the target away from where the visitor aimed (worst on the form's submit
-and near screen edges), and each instance held a window `pointermove` listener
-plus a RAF loop that never idled — seven of them across the page.
+The bone dot plus lagging ring cursor was replaced: it read as an effect rather
+than a pointer. The native shapes keep their meaning and carry the brand colour.
 
 The redesign also retired the vector-field canvas, the velocity marquee, the
 cursor's idle pulse and the Spotlight wash on the stack panels: decoration that
@@ -201,7 +208,8 @@ looped or glowed without explaining anything. Real work now carries the hero.
    The `useInView` hook must therefore initialise to `false` unconditionally;
    anything environment-dependent there breaks hydration.
 2. **`prefers-reduced-motion` is a real path, not a token gesture.** It disables
-   Lenis and the cursor at the JS level
+   Lenis and the workflow demo's typing at the JS level, drops the magnetic
+   pull and tilt in CSS
    (each hook returns early) *and* forces every start state to its final value in
    CSS. Content stays fully reachable.
 

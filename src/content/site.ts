@@ -47,7 +47,7 @@ export const hero = {
   /** Split so "Future." can carry the accent without a gradient. */
   headline: ["Engineering", "the"],
   headlineAccent: "Future.",
-  lead: "We design, build and operate software for companies that need it to actually work, with AI agentic workflows from analysis through to delivery. Web platforms, mobile apps, AI features, and the infrastructure underneath them.",
+  lead: "We design, build and operate software, using AI agentic workflows from analysis through to delivery. Web platforms, mobile apps, AI features and the infrastructure under them.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See what we do", href: "#services" },
   /** Projects shown in the hero preview, by name from `work`. Each needs an image. */
@@ -56,26 +56,26 @@ export const hero = {
 
 export const approach = {
   title: "We stay on what we build.",
-  body: "Software is not finished when it ships — that is when it starts meeting reality. We keep running the systems we build, and knowing we will be the ones maintaining them changes how we design them in the first place. Three commitments follow from that, and they shape every project we take on.",
+  body: "Software starts meeting reality the day it ships. We keep running what we build, and that changes how we build it.",
   /** Each commitment leads with the one-word fact it proves — verifiable, not a metric. */
   points: [
     {
       value: "Senior",
       note: "Founders write the code",
       title: "You talk to us, and we write the code",
-      body: "We are a small senior team, and the founders are hands-on in the codebase. The people who scope your project are the people who build it, so nothing is lost in translation and the estimate comes from whoever has to honour it.",
+      body: "The people who scope your project are the people who build it, so the estimate comes from whoever has to honour it.",
     },
     {
       value: "Ongoing",
       note: "We operate what we ship",
       title: "We build it, then we run it",
-      body: "An engagement does not end at handover. We monitor, maintain and keep improving what we ship. Knowing we will be the ones woken up by an alert at 3am changes what we are willing to put into production in the first place.",
+      body: "We monitor, maintain and improve what we ship. Being the ones paged at 3am keeps us careful about what reaches production.",
     },
     {
       value: "Weeks",
       note: "To production, not quarters",
       title: "We get something real into production early",
-      body: "You should be using a working piece of your own software within weeks. Not a prototype, not a slide — a deployed thing that does one useful job. Everything after that is an argument with reality rather than with a specification.",
+      body: "Within weeks you are using a deployed piece of your own software that does one useful job. Not a prototype, not a slide.",
     },
   ],
 } as const;
@@ -94,7 +94,7 @@ export const services: readonly Service[] = [
     title: "Web platforms",
     summary: "Custom applications your business runs on.",
     detail:
-      "Software built for how your company actually operates rather than how a SaaS vendor assumed it would. We take on the systems that spreadsheets and off-the-shelf tools have outgrown, and the customer-facing products that need to be genuinely good.",
+      "Software built for how your company actually works, for the systems that spreadsheets and off-the-shelf tools have outgrown.",
     items: [
       "SaaS products",
       "Internal tools & dashboards",
@@ -108,7 +108,7 @@ export const services: readonly Service[] = [
     title: "Mobile apps",
     summary: "iOS and Android, shipped and kept alive.",
     detail:
-      "Apps are not finished when they hit the store — that is when the operating systems start moving underneath them. We build, release, and then keep them current through SDK deprecations, OS updates and review policy changes.",
+      "We build, release and then keep apps current through OS updates, SDK deprecations and store policy changes.",
     items: [
       "Native iOS & Android",
       "Cross-platform builds",
@@ -122,7 +122,7 @@ export const services: readonly Service[] = [
     title: "AI integration",
     summary: "Language models wired into real workflows.",
     detail:
-      "The useful version of this is rarely a chatbot. It is retrieval over documents your team already searches by hand, extraction from forms someone currently retypes, and classification that removes a queue. We build the plumbing, the evaluation, and the guardrails around it.",
+      "Rarely a chatbot. Usually retrieval over documents your team searches by hand, extraction from forms someone retypes, and the evaluation and guardrails around it.",
     items: [
       "Retrieval over company data",
       "Document & form extraction",
@@ -136,7 +136,7 @@ export const services: readonly Service[] = [
     title: "Cloud & operations",
     summary: "The part that decides whether any of it stays up.",
     detail:
-      "Infrastructure, deployment pipelines, monitoring and the ongoing work of keeping production healthy. This is the service the other three depend on, and the one most often sold as an afterthought.",
+      "Infrastructure, pipelines and monitoring: the service the other three depend on, and the one most often sold as an afterthought.",
     items: [
       "Cloud architecture",
       "CI/CD pipelines",
@@ -155,25 +155,25 @@ export const process = {
       n: "01",
       title: "Discover",
       duration: "About a week",
-      body: "We work out what the software has to do and, more usefully, what it does not. This is where most of the cost of a project is decided, so we keep it short and specific rather than turning it into a billable phase of its own. You get a written scope, an architecture sketch and a real estimate.",
+      body: "What the software has to do, and what it does not. You get a written scope, an architecture sketch and a real estimate.",
     },
     {
       n: "02",
       title: "Architect",
       duration: "About a week",
-      body: "Data model, system boundaries, integrations and the deployment shape — decided before code, because these are the decisions that are expensive to reverse. We choose boring technology deliberately, since we are the ones who will be maintaining it.",
+      body: "Data model, boundaries, integrations and deployment, decided before code because they are expensive to reverse.",
     },
     {
       n: "03",
       title: "Build",
       duration: "Weeks, in short cycles",
-      body: "Working software in your hands early and often, deployed to a real environment from the first cycle. You use it as it grows, which surfaces the wrong assumptions while they are still cheap to fix. No month-long silences, no reveal at the end.",
+      body: "Working software deployed from the first cycle. You use it as it grows, so wrong assumptions surface while they are cheap to fix.",
     },
     {
       n: "04",
       title: "Operate",
       duration: "Ongoing",
-      body: "Monitoring, maintenance, security updates and the next round of improvements. This is where the relationship normally ends and where ours starts paying off — the team answering the alert is the team that wrote the code.",
+      body: "Monitoring, maintenance, security updates and the next improvements, by the team that wrote the code.",
     },
   ],
 } as const;
@@ -264,21 +264,21 @@ export const work = {
         {
           name: "Terresta",
           kind: "Real estate",
-          body: "Terresta handles flat sales across a range of builders, and we build the launch site for each project — floor plans, pricing, location and enquiry capture in one scroll. Every site ships under the builder's own brand rather than Terresta's. The linked one is AMORA, a Veegaland Homes project in Maradu, Kochi; it is one of several we have built for the group.",
+          body: "Launch sites for Terresta's builder projects: floor plans, pricing, location and enquiry capture in one scroll, each under the builder's own brand. The linked one is AMORA by Veegaland Homes in Kochi.",
           href: "https://veegalandamorakochi.com/",
           image: "/work/terresta.jpg",
         },
         {
           name: "Pour an Ocean",
           kind: "Game",
-          body: "A falling-sand simulation that runs entirely in the browser. Pour sand, flood it with water, and deep pools start growing kelp, coral and the fish that live between them. Built to see how much simulation a single canvas can carry before it drops a frame.",
+          body: "A falling-sand simulation in the browser. Pour sand and water, and deep pools grow kelp, coral and fish.",
           href: "https://pour-an-ocean.vercel.app/",
           image: "/work/pour-an-ocean.webp",
         },
         {
           name: "Portfolio",
           kind: "Personal site",
-          body: "A personal portfolio with several switchable visual treatments over the same content — a working argument that structure and style are separable.",
+          body: "A personal portfolio with switchable visual treatments over the same content.",
           href: "https://alen-francis.vercel.app/",
           image: "/work/portfolio.webp",
         },
@@ -292,13 +292,13 @@ export const work = {
         {
           name: "GreyNote",
           kind: "Cross-platform app",
-          body: "A universal notepad with multi-level sync across macOS, Windows, Linux, Android and iOS. The hard part is not the editor — it is conflict resolution when two devices edit the same note offline and both think they are right.",
+          body: "A notepad that syncs across macOS, Windows, Linux, Android and iOS. The hard part is resolving offline edits from two devices.",
           image: "/work/greynote.webp",
         },
         {
           name: "Alchemy",
           kind: "Game",
-          body: "A crafting game built on a levelling architecture: combine elements to discover new ones, with each tier unlocking the reactions above it. The design problem is a discovery tree that stays surprising a hundred combinations in.",
+          body: "A crafting game where combining elements discovers new ones, and each tier unlocks the reactions above it.",
         },
       ],
     },
@@ -310,7 +310,7 @@ export const work = {
         {
           name: "ShiftCare",
           kind: "Healthcare scheduling",
-          body: "Doctor shift scheduling for clinics and hospitals. Multi-tenant from the ground up, with row-level security so one organisation can never read another's roster, plus hour tracking and reporting.",
+          body: "Multi-tenant doctor shift scheduling for clinics and hospitals, with row-level security, hour tracking and reporting.",
           image: "/work/shiftcare.webp",
         },
       ],
@@ -325,76 +325,76 @@ export const work = {
  */
 export const forward = {
   title: "We build forward, with AI in every stage.",
-  lead: "AI does the heavy lifting in analysis, drafting and first-pass delivery, so our senior engineers spend their time on the decisions that matter. Nothing reaches production without a person who will be accountable for it.",
+  lead: "Agents do the heavy lifting. Senior engineers make the calls and own every merge.",
+  /** Logs for the workflow demo are illustrative, not records of a real project. */
   stages: [
     {
       n: "01",
       verb: "Analyse",
       note: "Facts before the kickoff",
-      body: "AI-assisted research across your existing code, data and documents, so discovery starts from what is actually there. Engineers check every finding before it shapes the scope.",
+      log: [
+        { who: "agent", text: "Reading repository, schema and support tickets" },
+        { who: "agent", text: "Mapped 4 services and 2 external APIs" },
+        { who: "agent", text: "Flagged: orders table has no index on customer_id" },
+        { who: "engineer", text: "Findings checked. Scope drafted" },
+      ],
     },
     {
       n: "02",
       verb: "Formulate",
       note: "Options, then a decision",
-      body: "We generate and compare architecture options quickly, then argue them out as a team. The decision is ours to make and ours to defend, and it is written down so you can read the reasoning too.",
+      log: [
+        { who: "agent", text: "Drafted 3 architecture options" },
+        { who: "agent", text: "Compared cost, risk and migration effort" },
+        { who: "engineer", text: "Chose option B: Postgres with a queue worker" },
+        { who: "engineer", text: "Decision written down with its reasons" },
+      ],
     },
     {
       n: "03",
       verb: "Deliver",
       note: "Reviewed, short cycles",
-      body: "Agents draft code, tests and documentation inside short build cycles. A senior engineer reviews every change before it merges, and working software is deployed to a real environment from the first cycle.",
+      log: [
+        { who: "agent", text: "Implemented the order export endpoint" },
+        { who: "agent", text: "Wrote tests. All passing" },
+        { who: "agent", text: "Opened a pull request" },
+        { who: "engineer", text: "Reviewed, merged, deployed to staging" },
+      ],
     },
     {
       n: "04",
       verb: "Operate",
       note: "Someone answers the page",
-      body: "AI helps triage alerts, summarise incidents and propose fixes. A person on our team still owns the outcome, and the engineer who answers the alert is the one who wrote the code.",
+      log: [
+        { who: "monitor", text: "Checkout latency above threshold" },
+        { who: "agent", text: "Traced to an N+1 query. Fix proposed" },
+        { who: "engineer", text: "Fix approved and deployed" },
+        { who: "monitor", text: "Alert resolved" },
+      ],
     },
   ],
   trends: {
     title: "Where software delivery is going",
     items: [
-      {
-        value: "Agent teams",
-        title: "From single assistants to coordinated agents",
-        body: "Work is moving from one AI assistant at a time to groups of agents running tests, debugging and documentation for longer stretches. The engineer's job shifts toward directing that work and checking it.",
-      },
-      {
-        value: "Ongoing",
-        title: "Software sold as a service that keeps running",
-        body: "Clients increasingly buy delivery as an ongoing relationship rather than a one-off project. Whether a team can run what it ships after launch has become the real test, which is why we operate what we build.",
-      },
-      {
-        value: "Senior",
-        title: "Output from judgement, not headcount",
-        body: "Output now grows through automation and experienced judgement rather than by adding people. We stay small on purpose, so everyone on a project is senior and accountable for the result.",
-      },
+      { value: "Agent teams", title: "Coordinated agents replace the single assistant" },
+      { value: "Ongoing", title: "Software bought as a service that keeps running" },
+      { value: "Senior", title: "Output from judgement, not headcount" },
     ],
   },
   team: {
     title: "An advancing team.",
-    body: "The tools change every few months, so our skills have to change with them. Our engineers keep current with agentic coding, evaluation and security practice, and bring what they learn back to every project.",
+    body: "Tools change every few months, so we keep learning and bring what works back to client projects.",
     practices: [
-      "Agentic coding, used on client work every week",
-      "Evaluation and guardrails on every AI feature we ship",
-      "Security review built into each stage, not added at the end",
-      "Architecture chosen for maintainability, because we maintain it",
+      "Agentic coding on client work every week",
+      "Evaluation and guardrails on every AI feature",
+      "Security review at each stage",
+      "Architecture chosen for maintainability",
     ],
   },
   principles: [
-    {
-      title: "Humans own every merge",
-      body: "AI can draft a change, but a senior engineer reads it, tests it and takes responsibility before it reaches your system.",
-    },
-    {
-      title: "Measured, not assumed",
-      body: "We adopt a tool when it works on our own projects, not when it is announced. Speed claims are tested on real work before we repeat them to clients.",
-    },
-    {
-      title: "You keep the keys",
-      body: "Code, infrastructure and accounts stay in your organisation. We tell you which AI tools touch your code and data, and we work within the rules you set.",
-    },
+    { title: "Humans own every merge", body: "AI drafts; a senior engineer reviews, tests and answers for it." },
+    { title: "Measured, not assumed", body: "We adopt tools that prove themselves on our own projects." },
+    { title: "You keep the keys", body: "Your code, infrastructure and accounts stay yours, under your data rules." },
   ],
 } as const;
 
@@ -403,27 +403,27 @@ export const faq = {
   items: [
     {
       q: "What does a project cost?",
-      a: "It depends on scope, and we will not pretend otherwise — but you get a real number before any commitment. Discovery is about a week and produces a written scope and a fixed estimate. If the estimate does not work for you, you walk away owning that scope document.",
+      a: "It depends on scope. About a week of discovery gives you a written scope and a fixed estimate, and you keep the scope either way.",
     },
     {
       q: "How long until we see something working?",
-      a: "Weeks, not quarters. Something deployed and usable lands in the first build cycles rather than at the end. It will be narrow at first — one workflow done properly — and it grows from there.",
+      a: "Weeks, not quarters. One workflow, deployed and usable, in the first build cycles.",
     },
     {
       q: "Who actually writes the code?",
-      a: "We do. Codart is a small senior team and the founders are hands-on in the codebase. Nothing is passed to a junior bench or subcontracted out after the pitch.",
+      a: "We do. The founders are hands-on in the codebase, and nothing is subcontracted after the pitch.",
     },
     {
       q: "What happens after launch?",
-      a: "We stay on it. Monitoring, maintenance, security updates and continued development under a support retainer. You are not obliged to keep us, and you own everything either way — but most clients keep us because the alternative is handing a live system to people who have never seen it.",
+      a: "We stay on it under a support retainer: monitoring, maintenance and continued development. You own everything either way.",
     },
     {
       q: "Do we own the code?",
-      a: "Yes, completely. Source, infrastructure and accounts are yours and stay in your organisation from day one. There is no proprietary layer holding you hostage.",
+      a: "Yes. Source, infrastructure and accounts sit in your organisation from day one.",
     },
     {
       q: "Can you take over an existing project?",
-      a: "Often, yes. We start with a short audit of the codebase and infrastructure to establish what is salvageable and what is not, then give you an honest read — including if the honest read is that a rebuild is cheaper than a rescue.",
+      a: "Often. A short audit tells us what is salvageable, and we will say so if a rebuild is cheaper than a rescue.",
     },
   ],
 } as const;

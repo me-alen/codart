@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Chivo_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/content/site";
-import { Cursor } from "@/components/chrome/Cursor";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -138,7 +137,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll />
-        <Cursor />
         {children}
         <SpeedInsights />
       </body>

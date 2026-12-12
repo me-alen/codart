@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -21,9 +21,18 @@ function HomeLink({ className = "" }: { className?: string }) {
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Written straight to the element so scrolling never re-renders the nav.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty(
+        "transform",
+        `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`,
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,6 +62,12 @@ export function Nav() {
             : "border-b border-transparent"
         }`}
       >
+        {/* Reading progress: a single accent hairline along the header's edge. */}
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent"
+        />
         <div className="gutter flex h-16 items-center justify-between sm:h-20">
           <HomeLink />
 

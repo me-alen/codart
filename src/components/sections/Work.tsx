@@ -2,6 +2,7 @@ import Image from "next/image";
 import { work } from "@/content/site";
 import { RevealText, Rise } from "@/components/ui/Reveal";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { Tilt } from "@/components/ui/Tilt";
 
 /** Only drawn for rows that actually go somewhere. */
 function LinkArrow() {
@@ -78,7 +79,7 @@ function Row({
 
   return (
     <div className="group/row grid gap-5 sm:grid-cols-12 sm:gap-8">
-      <div className="sm:col-span-4 lg:col-span-3">
+      <Tilt className="sm:col-span-4 lg:col-span-3">
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
             <Thumb src={image} name={name} />
@@ -86,7 +87,7 @@ function Row({
         ) : (
           <Thumb src={image} name={name} />
         )}
-      </div>
+      </Tilt>
 
       <div className="sm:col-span-8 lg:col-span-4">
         <p className="kicker">{kind}</p>
