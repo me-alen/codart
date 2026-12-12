@@ -22,7 +22,7 @@ export function LegalPage({
       <header className="gutter hairline-b flex h-16 items-center justify-between sm:h-20">
         <Link
           href="/"
-          className="text-[1.0625rem] font-semibold tracking-[-0.03em] transition-colors hover:text-accent-text"
+          className="text-[1.0625rem] font-semibold transition-colors hover:text-accent-text"
         >
           <Wordmark />
         </Link>
@@ -42,7 +42,7 @@ export function LegalPage({
           <div
             className="mt-14 flex flex-col gap-8
               [&_a]:text-accent-text [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4
-              [&_h2]:text-lg [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_h2]:text-bone
+              [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-bone
               [&_p]:text-[0.9375rem] [&_p]:leading-relaxed [&_p]:text-bone-dim
               [&_h2+p]:-mt-4"
           >

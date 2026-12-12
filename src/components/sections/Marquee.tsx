@@ -79,7 +79,7 @@ export function Marquee() {
                 className="flex shrink-0 items-center gap-8 px-8 text-2xl font-medium tracking-[-0.025em] whitespace-nowrap text-bone sm:text-3xl"
               >
                 {item}
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-500" />
               </li>
             ))}
           </ul>

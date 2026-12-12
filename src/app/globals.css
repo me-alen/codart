@@ -211,41 +211,13 @@
   }
 }
 
-/* The cursor's resting pulse — a ring expanding out of the centre dot. Only
-   runs while the pointer has been still (see IDLE_DELAY in Cursor.tsx); any
-   movement flips data-idle back and the animation stops mid-flight. It stays at
-   zero opacity otherwise, so nothing shows while the pointer is moving. */
-@keyframes cursor-pulse {
-  0% {
-    transform: translate(-50%, -50%) scale(0.19);
-    opacity: 0.5;
-  }
-  75% {
-    opacity: 0;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0;
-  }
-}
-
 @layer components {
-  .cursor-pulse {
-    transform: translate(-50%, -50%) scale(0.19);
-    opacity: 0;
-  }
-
-  [data-idle="true"] .cursor-pulse {
-    animation: cursor-pulse 2.4s var(--ease-out-quart) infinite;
-  }
 
   /* The one kicker in the system — a measurement/identifier label, not a
      decorative eyebrow. Used where a value is being named, not on every section. */
   .kicker {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
     color: var(--bone-faint);
   }
 

@@ -31,7 +31,7 @@ export function Accordion({ items }: { items: readonly Item[] }) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full items-start justify-between gap-6 py-6 text-left transition-colors duration-300 hover:text-accent-text sm:py-7"
               >
-                <span className="text-lg font-medium tracking-[-0.02em] sm:text-xl">
+                <span className="text-lg font-medium sm:text-xl">
                   {item.q}
                 </span>
                 <span

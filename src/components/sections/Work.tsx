@@ -37,7 +37,7 @@ function Thumb({ src, name }: { src?: string; name: string }) {
         aria-hidden="true"
         className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-sm border border-ink-600 bg-ink-800"
       >
-        <Wordmark className="text-lg font-semibold tracking-[-0.03em] text-ink-500 select-none" />
+        <Wordmark className="text-lg font-semibold text-ink-500 select-none" />
       </div>
     );
   }
@@ -50,7 +50,7 @@ function Thumb({ src, name }: { src?: string; name: string }) {
         fill
         /* Matches the grid: 3/12 at lg, 4/12 at sm, full width below. */
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 100vw"
-        className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/row:scale-[1.03]"
+        className="object-cover object-top"
       />
     </div>
   );
@@ -90,7 +90,7 @@ function Row({
 
       <div className="sm:col-span-8 lg:col-span-4">
         <p className="kicker">{kind}</p>
-        <h4 className="mt-3 text-xl font-medium tracking-[-0.025em] sm:text-2xl">
+        <h4 className="mt-3 text-xl font-medium sm:text-2xl">
           {href ? (
             <a
               href={href}
