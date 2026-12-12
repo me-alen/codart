@@ -31,18 +31,18 @@ export default function Home() {
         two actions beside it, and a framed preview of shipped projects with a
         quiet switcher rising past the fold.
 
-        ORDER: Hero, Commitments, Services, Work, Process, Forward, Stack, FAQ,
-        Contact.
+        ORDER: Hero, Forward (AI agentic delivery), Commitments, Services, Work,
+        Process, Stack, FAQ, Contact.
         See DESIGN.md.
       */}
       <Nav />
       <main id="main">
         <Hero />
+        <Forward />
         <Approach />
         <Services />
         <Work />
         <Process />
-        <Forward />
         <Stack />
         <Faq />
         <Contact />

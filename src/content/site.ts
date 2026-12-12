@@ -32,6 +32,7 @@ export const site = {
 
 export const nav = {
   links: [
+    { label: "Agentic delivery", href: "#forward" },
     { label: "What we do", href: "#services" },
     { label: "Work", href: "#work" },
     { label: "How we work", href: "#process" },
@@ -46,7 +47,7 @@ export const hero = {
   /** Split so "Future." can carry the accent without a gradient. */
   headline: ["Engineering", "the"],
   headlineAccent: "Future.",
-  lead: "We design, build and operate software for companies that need it to actually work. Web platforms, mobile apps, AI features, and the infrastructure underneath them.",
+  lead: "We design, build and operate software for companies that need it to actually work, with AI agentic workflows from analysis through to delivery. Web platforms, mobile apps, AI features, and the infrastructure underneath them.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See what we do", href: "#services" },
   /** Projects shown in the hero preview, by name from `work`. Each needs an image. */
