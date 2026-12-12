@@ -2,6 +2,7 @@ import Image from "next/image";
 import { work } from "@/content/site";
 import { RevealText, Rise } from "@/components/ui/Reveal";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { Tilt } from "@/components/ui/Tilt";
 
 /** Only drawn for rows that actually go somewhere. */
 function LinkArrow() {
@@ -48,26 +49,33 @@ function Thumb({ src, name }: { src?: string; name: string }) {
         src={src}
         alt={`${name} — screenshot`}
         fill
-        /* Matches the grid: 3/12 at lg, 4/12 at sm, full width below. */
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 100vw"
+        /* Matches the grid: half width from md, full width below. */
+        sizes="(min-width: 768px) 45vw, 100vw"
         className="object-cover object-top"
       />
     </div>
   );
 }
 
-function Row({
+/**
+ * One project: a large shot, then a mono line of facts we actually have (kind,
+ * status, where it lives), then the name and one paragraph. Nothing invented:
+ * no years or metrics that are not in the content.
+ */
+function Item({
   name,
   kind,
   body,
   href,
   image,
+  status,
 }: {
   name: string;
   kind: string;
   body: string;
   href?: string;
   image?: string;
+  status: string;
 }) {
   const heading = (
     <span className="flex items-baseline gap-2">
@@ -75,10 +83,13 @@ function Row({
       {href ? <LinkArrow /> : null}
     </span>
   );
+  const facts = [kind, status, href ? new URL(href).host.replace(/^www\./, "") : null].filter(
+    Boolean,
+  );
 
   return (
-    <div className="group/row grid gap-5 sm:grid-cols-12 sm:gap-8">
-      <div className="sm:col-span-4 lg:col-span-3">
+    <div className="group/row">
+      <Tilt>
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
             <Thumb src={image} name={name} />
@@ -86,30 +97,25 @@ function Row({
         ) : (
           <Thumb src={image} name={name} />
         )}
-      </div>
+      </Tilt>
 
-      <div className="sm:col-span-8 lg:col-span-4">
-        <p className="kicker">{kind}</p>
-        <h4 className="mt-3 text-xl font-medium sm:text-2xl">
-          {href ? (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex transition-colors duration-300 hover:text-accent-text"
-            >
-              {heading}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            heading
-          )}
-        </h4>
-      </div>
-
-      <p className="text-[0.9375rem] leading-relaxed text-bone-dim sm:col-span-12 lg:col-span-5">
-        {body}
-      </p>
+      <p className="kicker mt-5">{facts.join(" · ")}</p>
+      <h4 className="mt-2 text-xl font-medium sm:text-2xl">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-11 items-center transition-colors duration-300 hover:text-accent-text"
+          >
+            {heading}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          heading
+        )}
+      </h4>
+      <p className="measure mt-2 text-[0.9375rem] leading-relaxed text-bone-dim">{body}</p>
     </div>
   );
 }
@@ -142,12 +148,11 @@ export function Work() {
               </div>
             </Rise>
 
-            <ul className="mt-6">
+            {/* Two shots a row: large enough to be proof, short enough to scan. */}
+            <ul className="hairline-t mt-6 grid gap-x-8 gap-y-14 pt-8 md:grid-cols-2 sm:pt-10">
               {group.items.map((item, i) => (
-                <Rise key={item.name} delay={i * 90}>
-                  <li className="hairline-t py-8 sm:py-10">
-                    <Row {...item} />
-                  </li>
+                <Rise key={item.name} delay={i * 90} as="li">
+                  <Item {...item} status={group.label} />
                 </Rise>
               ))}
             </ul>

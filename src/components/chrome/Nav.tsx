@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { nav, site } from "@/content/site";
+import { useEffect, useRef, useState } from "react";
+import { nav, site, work } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { ThemeToggle } from "@/components/chrome/ThemeToggle";
+
+/** Shown as a mono count beside "Work": a label that names a value. */
+const workCount = work.groups.reduce((n, group) => n + group.items.length, 0);
 
 function HomeLink({ className = "" }: { className?: string }) {
   return (
@@ -21,9 +24,18 @@ function HomeLink({ className = "" }: { className?: string }) {
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Written straight to the element so scrolling never re-renders the nav.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty(
+        "transform",
+        `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`,
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,6 +65,12 @@ export function Nav() {
             : "border-b border-transparent"
         }`}
       >
+        {/* Reading progress: a single accent hairline along the header's edge. */}
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent"
+        />
         <div className="gutter flex h-16 items-center justify-between sm:h-20">
           <HomeLink />
 
@@ -64,6 +82,9 @@ export function Nav() {
                 className="relative text-sm text-bone-dim transition-colors duration-300 hover:text-bone"
               >
                 {link.label}
+                {link.href === "#work" ? (
+                  <sup className="ml-1 font-mono text-[0.6875rem] text-bone-faint">{workCount}</sup>
+                ) : null}
               </a>
             ))}
           </nav>
@@ -92,7 +113,7 @@ export function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="relative z-50 flex size-10 flex-col items-center justify-center gap-1.5 xl:hidden"
+              className="relative z-50 flex size-11 flex-col items-center justify-center gap-1.5 xl:hidden"
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span
@@ -140,7 +161,7 @@ export function Nav() {
           <div className="flex flex-col gap-6">
             <a
               href={`mailto:${site.email}`}
-              className="text-lg text-bone-dim transition-colors hover:text-accent-text"
+              className="py-2 text-lg text-bone-dim transition-colors hover:text-accent-text"
             >
               {site.email}
             </a>

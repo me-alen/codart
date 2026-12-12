@@ -16,7 +16,7 @@ export function Faq() {
                 Anything not covered here,{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                  className="py-3.5 text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   just ask
                 </a>

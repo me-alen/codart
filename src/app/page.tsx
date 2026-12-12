@@ -1,5 +1,6 @@
 import { Nav } from "@/components/chrome/Nav";
 import { Footer } from "@/components/chrome/Footer";
+import { MachineView } from "@/components/chrome/MachineView";
 import { Hero } from "@/components/sections/Hero";
 import { Approach } from "@/components/sections/Approach";
 import { Services } from "@/components/sections/Services";
@@ -27,8 +28,8 @@ export default function Home() {
         STORY: The visitor sees real work, learns Codart builds and *operates*
         software, reads the method in specifics, and leaves an enquiry.
 
-        FIRST VIEWPORT: "Engineering the Future." at display scale, the lead and
-        two actions beside it, and a framed preview of shipped projects with a
+        FIRST VIEWPORT: "Custom software, built and run with agents." at display
+        scale, the lead with two actions directly under it, and a framed preview of shipped projects with a
         quiet switcher rising past the fold.
 
         ORDER: Hero, Forward (AI agentic delivery), Commitments, Services, Work,
@@ -48,6 +49,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <MachineView />
     </>
   );
 }

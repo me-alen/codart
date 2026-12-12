@@ -70,17 +70,24 @@ export function Services() {
                       {service.summary}
                     </span>
 
-                    {/* Small screens have no hover, so the detail lives inline. */}
-                    <span className="mt-4 block pl-9 lg:hidden">
-                      <span className="block text-[0.9375rem] leading-relaxed text-bone-dim">
-                        {service.detail}
-                      </span>
-                      <span className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-                        {service.items.map((item) => (
-                          <span key={item} className="kicker">
-                            {item}
-                          </span>
-                        ))}
+                    {/* Small screens have no hover, so the tapped row expands
+                        inline. Collapsed rows keep their text in the DOM. */}
+                    <span
+                      className={`grid pl-9 transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out-expo)] lg:hidden ${
+                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <span className="block overflow-hidden">
+                        <span className="block pt-4 text-[0.9375rem] leading-relaxed text-bone-dim">
+                          {service.detail}
+                        </span>
+                        <span className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                          {service.items.map((item) => (
+                            <span key={item} className="kicker">
+                              {item}
+                            </span>
+                          ))}
+                        </span>
                       </span>
                     </span>
                   </button>

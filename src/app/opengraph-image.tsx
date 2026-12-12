@@ -45,6 +45,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
+          {/* The brand tagline, not the hero headline: the share card carries the brand. */}
           <div
             style={{
               display: "flex",
@@ -68,8 +69,8 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            We design, build and operate software for companies that need it to
-            actually work.
+            A small senior team for established companies. Agents do the
+            groundwork; we make the decisions and keep it running.
           </div>
         </div>
 

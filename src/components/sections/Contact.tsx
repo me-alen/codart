@@ -132,7 +132,7 @@ export function Contact() {
                 {contact.fallback}{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                  className="py-3.5 text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   {site.email}
                 </a>
@@ -143,7 +143,7 @@ export function Contact() {
                   href={`https://wa.me/${site.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                  className="py-3.5 text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   WhatsApp
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -151,7 +151,7 @@ export function Contact() {
                 or call{" "}
                 <a
                   href={`tel:${site.phone}`}
-                  className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                  className="py-3.5 text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
                 >
                   {site.phoneDisplay}
                 </a>
@@ -262,7 +262,7 @@ export function Contact() {
                   this enquiry. See our{" "}
                   <Link
                     href="/privacy"
-                    className="text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+                    className="py-3.5 text-accent-text underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
                   >
                     privacy policy
                   </Link>
