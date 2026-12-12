@@ -1,5 +1,6 @@
 import { Nav } from "@/components/chrome/Nav";
 import { Footer } from "@/components/chrome/Footer";
+import { MachineView } from "@/components/chrome/MachineView";
 import { Hero } from "@/components/sections/Hero";
 import { Approach } from "@/components/sections/Approach";
 import { Services } from "@/components/sections/Services";
@@ -48,6 +49,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <MachineView />
     </>
   );
 }

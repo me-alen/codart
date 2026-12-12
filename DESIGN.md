@@ -191,6 +191,7 @@ One orchestrated system, not scattered hover effects.
 | Work tilt | Work thumbnails | Up to 5° toward a mouse pointer, element-local. |
 | Reading progress | Header | A 1px accent line along the header's bottom edge, scaled to scroll position. Written straight to the element, never through React state. |
 | Process rail | Process | Completed stages stay lit, so the rail fills as you scroll. |
+| Human / Machine | Home, fixed bottom centre | Mono pill. Machine opens a full-screen view of the page as `llms.txt` (built by `src/lib/llms.ts` from the content module, also served statically at `/llms.txt`), with a link to the raw file. Escape or Human closes it. Idea from basement.studio's Human / Machine switch. |
 | Cursor | Global | The native arrow and pointing hand, recoloured to the accent with a dark outline (SVG `cursor` values). Fine pointers only; keyword fallbacks. |
 | Lenis | Global | Weighted scroll; owns in-page anchor navigation. |
 
