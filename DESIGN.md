@@ -17,7 +17,11 @@ were updated to match.
   projects (Terresta, Pour an Ocean, GreyNote) with a quiet switcher, rising
   from the bottom of the first screen. Proof instead of decoration; the lattice
   canvas is retired.
-- **Signature.** The live status dot, and mono labels that name a value.
+- **Signature.** The live status dot, and mono labels that name a value (for
+  example the project count beside "Work" in the nav).
+- **Neighbours.** Factory (#EF6F2E) and basement.studio (#FF4D00) also pair
+  Geist with an orange accent, so Codart stands apart through composition and
+  real work, not palette.
 
 ### Layout
 
@@ -182,7 +186,7 @@ One orchestrated system, not scattered hover effects.
 | Rise | Everything else | Opacity + 1.5rem translate on a per-block delay. |
 | Button feedback | All CTAs | Colour transition, the arrow stepping forward on hover, and a press state. |
 | Magnetic pull | Solid buttons | Up to ~10px toward a mouse pointer. Element-local pointer handlers writing CSS variables; the transition eases it. No window listener, no RAF loop. |
-| Agentic workflow demo | Forward | Tabs for the four stages; each stage's log types out line by line (650ms) and ends on the engineer's call. Cycles stages only while in view, pauses on hover, stops once a visitor picks a stage. Logs are labelled "Illustration". |
+| Agentic workflow demo | Forward | Tabs for the four stages. Each stage shows the task the agents were given, then its log types out line by line (650ms) and ends on the engineer's call; a mono status reads "running" then "done". Cycles stages only while in view, pauses on hover, stops once a visitor picks a stage. Labelled "Illustration". Grounding the agent in a concrete task follows Linear's agent-in-an-issue pattern. |
 | Services expand | Services, below `lg` | The tapped row opens its detail with a `grid-template-rows` transition; desktop keeps the hover index and side panel. |
 | Work tilt | Work thumbnails | Up to 5° toward a mouse pointer, element-local. |
 | Reading progress | Header | A 1px accent line along the header's bottom edge, scaled to scroll position. Written straight to the element, never through React state. |

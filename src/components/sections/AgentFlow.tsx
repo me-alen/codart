@@ -108,7 +108,22 @@ export function AgentFlow() {
       >
         <div className="flex items-center justify-between border-b border-ink-600 px-5 py-3 sm:px-7">
           <span className="kicker">workflow / {stages[active].verb.toLowerCase()}</span>
-          <span className="kicker">Illustration</span>
+          <span
+            className={`kicker transition-colors duration-400 ${
+              visible === lines.length ? "text-accent-text" : ""
+            }`}
+          >
+            {visible === lines.length ? "done" : "running"}
+          </span>
+        </div>
+
+        {/* The brief the agents were given, so the log reads as work on a job. */}
+        <div className="flex items-baseline justify-between gap-4 border-b border-ink-600 px-5 py-4 sm:px-7">
+          <p className="text-[0.9375rem] text-bone">
+            <span className="kicker mr-3">task</span>
+            {stages[active].task}
+          </p>
+          <span className="kicker shrink-0">Illustration</span>
         </div>
 
         <ol className="space-y-4 px-5 py-7 font-mono text-[0.8125rem] leading-relaxed sm:px-7 sm:py-9 sm:text-sm">

@@ -47,7 +47,7 @@ export const hero = {
   /** Split so "Future." can carry the accent without a gradient. */
   headline: ["Engineering", "the"],
   headlineAccent: "Future.",
-  lead: "We design, build and operate software, using AI agentic workflows from analysis through to delivery. Web platforms, mobile apps, AI features and the infrastructure under them.",
+  lead: "We design, build and run software with AI agentic workflows, from analysis to delivery.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See what we do", href: "#services" },
   /** Projects shown in the hero preview, by name from `work`. Each needs an image. */
@@ -332,6 +332,7 @@ export const forward = {
       n: "01",
       verb: "Analyse",
       note: "Facts before the kickoff",
+      task: "Why do order exports time out?",
       log: [
         { who: "agent", text: "Reading repository, schema and support tickets" },
         { who: "agent", text: "Mapped 4 services and 2 external APIs" },
@@ -343,6 +344,7 @@ export const forward = {
       n: "02",
       verb: "Formulate",
       note: "Options, then a decision",
+      task: "Run exports in the background",
       log: [
         { who: "agent", text: "Drafted 3 architecture options" },
         { who: "agent", text: "Compared cost, risk and migration effort" },
@@ -354,6 +356,7 @@ export const forward = {
       n: "03",
       verb: "Deliver",
       note: "Reviewed, short cycles",
+      task: "Ship CSV export on the orders dashboard",
       log: [
         { who: "agent", text: "Implemented the order export endpoint" },
         { who: "agent", text: "Wrote tests. All passing" },
@@ -365,6 +368,7 @@ export const forward = {
       n: "04",
       verb: "Operate",
       note: "Someone answers the page",
+      task: "Checkout slowed after the last release",
       log: [
         { who: "monitor", text: "Checkout latency above threshold" },
         { who: "agent", text: "Traced to an N+1 query. Fix proposed" },

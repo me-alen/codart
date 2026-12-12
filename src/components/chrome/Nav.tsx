@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/content/site";
+import { nav, site, work } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { ThemeToggle } from "@/components/chrome/ThemeToggle";
+
+/** Shown as a mono count beside "Work": a label that names a value. */
+const workCount = work.groups.reduce((n, group) => n + group.items.length, 0);
 
 function HomeLink({ className = "" }: { className?: string }) {
   return (
@@ -79,6 +82,9 @@ export function Nav() {
                 className="relative text-sm text-bone-dim transition-colors duration-300 hover:text-bone"
               >
                 {link.label}
+                {link.href === "#work" ? (
+                  <sup className="ml-1 font-mono text-[0.6875rem] text-bone-faint">{workCount}</sup>
+                ) : null}
               </a>
             ))}
           </nav>
